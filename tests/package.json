@@ -1,0 +1,13 @@
+{
+  "name": "motherlode-tests",
+  "private": true,
+  "type": "module",
+  "description": "Automated tests. Not needed to run the game.",
+  "scripts": {
+    "rules": "node rules-test.mjs",
+    "mp": "node mp-test.mjs",
+    "sim": "node mp-sim-test.mjs",
+    "test": "node rules-test.mjs && node mp-sim-test.mjs && node mp-test.mjs"
+  },
+  "dependencies": { "firebase-tools": "^16.0.1", "targaryen": "^3.1.0", "ws": "^8.23.4" }
+}

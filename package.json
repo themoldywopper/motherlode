@@ -1,0 +1,17 @@
+{
+  "name": "motherlode",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MOTHERLODE: a web game about digging for rare answers",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "deploy": "npm install --prefix functions --no-audit --no-fund && firebase deploy",
+    "deploy:free": "firebase deploy --only hosting,database",
+    "library:check": "node tools/library/check.mjs",
+    "library:grow": "node tools/library/grow.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

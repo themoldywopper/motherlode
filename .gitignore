@@ -1,0 +1,10 @@
+node_modules/
+public/data/
+functions/data/
+functions/engine/
+.firebase/
+*.log
+.DS_Store
+# never upload a service account key
+*service-account*.json
+*firebase-adminsdk*.json

@@ -1,0 +1,35 @@
+# Puts the site online every time you push to the main branch.
+# Needs one repository secret (FIREBASE_SERVICE_ACCOUNT) and one repository variable (FIREBASE_PROJECT_ID). See SETUP.md, part 5.
+name: Deploy to Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  deploy:
+    if: ${{ vars.FIREBASE_PROJECT_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Check the question library
+        run: node tools/library/check.mjs --quick
+      - name: Install the referee
+        run: npm install --prefix functions --no-audit --no-fund
+      - name: Deploy
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+          # Set the variable DEPLOY_ONLY to "hosting,database" if you stay on the free plan (no multiplayer).
+          ONLY: ${{ vars.DEPLOY_ONLY || 'hosting,database,functions' }}
+        run: |
+          printf '%s' "$KEY" > "$RUNNER_TEMP/key.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          npx --yes firebase-tools@16 deploy --only "$ONLY" --project "$PROJECT" --non-interactive --force
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.json"

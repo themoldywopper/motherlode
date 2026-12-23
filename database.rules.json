@@ -1,0 +1,461 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "users": {
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid",
+    "name": {
+     ".write": "auth != null && auth.uid === $uid && newData.exists()",
+     ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 20 && !newData.val().beginsWith(' ') && !newData.val().endsWith(' ')"
+    },
+    "createdAt": {
+     ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.val() === now",
+     ".validate": "newData.isNumber()"
+    },
+    "coins": {
+     ".write": "auth != null && auth.uid === $uid && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && ((!data.exists() && newData.val() === 0) || (newData.parent().child('lastBuy').child('ts').val() === now && newData.parent().child('lastBuy').child('id').isString() && !data.parent().child('owned').child(newData.parent().child('lastBuy').child('id').val()).exists() && newData.parent().child('owned').child(newData.parent().child('lastBuy').child('id').val()).val() === true && newData.val() === data.val() - newData.parent().child('lastBuy').child('price').child(newData.parent().child('lastBuy').child('id').val()).val()) || (newData.parent().child('lastDig').child('ts').val() === now && newData.parent().child('lastDig').child('id').isString() && !root.child('history').child($uid).child(newData.parent().child('lastDig').child('id').val()).exists() && newData.parent().parent().parent().child('history').child($uid).child(newData.parent().child('lastDig').child('id').val()).child('ts').val() === now) || (!data.parent().child('imported').exists() && newData.parent().child('imported').child('ts').val() === now))",
+     ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+    },
+    "owned": {
+     "$item": {
+      ".write": "auth != null && auth.uid === $uid && newData.val() === true && !data.exists() && ((newData.parent().parent().child('lastBuy').child('ts').val() === now && newData.parent().parent().child('lastBuy').child('id').val() === $item && newData.parent().parent().child('coins').val() === data.parent().parent().child('coins').val() - newData.parent().parent().child('lastBuy').child('price').child($item).val()) || (!data.parent().parent().child('imported').exists() && newData.parent().parent().child('imported').child('ts').val() === now))",
+      ".validate": "newData.val() === true && ($item.matches(/^d_(mole|worm|cat|mushroom|penguin|dwarf|robot|tooth|golem|ghost|ufo|dragon|piggy)$/) || $item.matches(/^s_(classic|rust|candy|midnight|jade|bumble|frost|porcelain|magma|gilded)$/) || $item.matches(/^t_(dust|snow|leaves|embers|bubbles|coins|gems|rainbow)$/) || $item.matches(/^r_(spark|confetti|geyser|vortex|stars|magma|phoenix)$/))"
+     }
+    },
+    "equip": {
+     ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.hasChildren(['digger', 'skin', 'trail', 'reveal'])",
+     "$other": {
+      ".validate": false
+     },
+     "digger": {
+      ".write": "auth != null && auth.uid === $uid && newData.isString() && (newData.val() === 'd_mole' || (newData.val().beginsWith('d_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))",
+      ".validate": "newData.isString() && (newData.val() === 'd_mole' || (newData.val().beginsWith('d_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))"
+     },
+     "skin": {
+      ".write": "auth != null && auth.uid === $uid && newData.isString() && (newData.val() === 's_classic' || (newData.val().beginsWith('s_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))",
+      ".validate": "newData.isString() && (newData.val() === 's_classic' || (newData.val().beginsWith('s_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))"
+     },
+     "trail": {
+      ".write": "auth != null && auth.uid === $uid && newData.isString() && (newData.val() === 't_dust' || (newData.val().beginsWith('t_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))",
+      ".validate": "newData.isString() && (newData.val() === 't_dust' || (newData.val().beginsWith('t_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))"
+     },
+     "reveal": {
+      ".write": "auth != null && auth.uid === $uid && newData.isString() && (newData.val() === 'r_spark' || (newData.val().beginsWith('r_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))",
+      ".validate": "newData.isString() && (newData.val() === 'r_spark' || (newData.val().beginsWith('r_') && newData.parent().parent().child('owned').child(newData.val()).val() === true))"
+     }
+    },
+    "stats": {
+     ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('digs').val() === 0 && newData.child('best').val() === 0 && newData.child('totalDepth').val() === 0 && newData.child('motherlodes').val() === 0 && newData.child('streak').val() === 0 && newData.child('lastDaily').val() === 0 && newData.child('mpGames').val() === 0 && newData.child('tiers/0').val() === 0 && newData.child('tiers/1').val() === 0 && newData.child('tiers/2').val() === 0 && newData.child('tiers/3').val() === 0 && newData.child('tiers/4').val() === 0 && newData.child('tiers/5').val() === 0 && !newData.child('wins').exists() && !newData.child('losses').exists()) || (newData.parent().child('lastDig').child('ts').val() === now && newData.parent().child('lastDig').child('id').isString() && !root.child('history').child($uid).child(newData.parent().child('lastDig').child('id').val()).exists() && newData.parent().parent().parent().child('history').child($uid).child(newData.parent().child('lastDig').child('id').val()).child('ts').val() === now) || (!data.parent().child('imported').exists() && newData.parent().child('imported').child('ts').val() === now))",
+     "digs": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "best": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 8400"
+     },
+     "totalDepth": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "motherlodes": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "streak": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "lastDaily": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "mpGames": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "tiers": {
+      "0": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "1": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "2": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "3": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "4": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "5": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "$other": {
+       ".validate": false
+      }
+     },
+     "wins": {
+      "1v1": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "2v2": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "3v3": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "1v1v1": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "$other": {
+       ".validate": false
+      }
+     },
+     "losses": {
+      "1v1": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "2v2": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "3v3": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "1v1v1": {
+       ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+      },
+      "$other": {
+       ".validate": false
+      }
+     },
+     "$other": {
+      ".validate": false
+     }
+    },
+    "lastBuy": {
+     ".write": "auth != null && auth.uid === $uid && newData.child('ts').val() === now && newData.child('id').isString() && !data.parent().child('owned').child(newData.child('id').val()).exists() && newData.parent().child('owned').child(newData.child('id').val()).val() === true",
+     "id": {
+      ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 40"
+     },
+     "ts": {
+      ".validate": "newData.isNumber()"
+     },
+     "price": {
+      "$other": {
+       ".validate": false
+      },
+      "d_worm": {
+       ".validate": "newData.val() === 250"
+      },
+      "d_cat": {
+       ".validate": "newData.val() === 300"
+      },
+      "d_mushroom": {
+       ".validate": "newData.val() === 500"
+      },
+      "d_penguin": {
+       ".validate": "newData.val() === 650"
+      },
+      "d_dwarf": {
+       ".validate": "newData.val() === 950"
+      },
+      "d_robot": {
+       ".validate": "newData.val() === 1100"
+      },
+      "d_tooth": {
+       ".validate": "newData.val() === 1400"
+      },
+      "d_golem": {
+       ".validate": "newData.val() === 2200"
+      },
+      "d_ghost": {
+       ".validate": "newData.val() === 3000"
+      },
+      "d_ufo": {
+       ".validate": "newData.val() === 4000"
+      },
+      "d_dragon": {
+       ".validate": "newData.val() === 5200"
+      },
+      "d_piggy": {
+       ".validate": "newData.val() === 6000"
+      },
+      "s_rust": {
+       ".validate": "newData.val() === 150"
+      },
+      "s_candy": {
+       ".validate": "newData.val() === 250"
+      },
+      "s_midnight": {
+       ".validate": "newData.val() === 300"
+      },
+      "s_jade": {
+       ".validate": "newData.val() === 400"
+      },
+      "s_bumble": {
+       ".validate": "newData.val() === 550"
+      },
+      "s_frost": {
+       ".validate": "newData.val() === 750"
+      },
+      "s_porcelain": {
+       ".validate": "newData.val() === 1100"
+      },
+      "s_magma": {
+       ".validate": "newData.val() === 2000"
+      },
+      "s_gilded": {
+       ".validate": "newData.val() === 3500"
+      },
+      "t_snow": {
+       ".validate": "newData.val() === 150"
+      },
+      "t_leaves": {
+       ".validate": "newData.val() === 300"
+      },
+      "t_embers": {
+       ".validate": "newData.val() === 450"
+      },
+      "t_bubbles": {
+       ".validate": "newData.val() === 700"
+      },
+      "t_coins": {
+       ".validate": "newData.val() === 1100"
+      },
+      "t_gems": {
+       ".validate": "newData.val() === 2100"
+      },
+      "t_rainbow": {
+       ".validate": "newData.val() === 2800"
+      },
+      "r_confetti": {
+       ".validate": "newData.val() === 300"
+      },
+      "r_geyser": {
+       ".validate": "newData.val() === 600"
+      },
+      "r_vortex": {
+       ".validate": "newData.val() === 1200"
+      },
+      "r_stars": {
+       ".validate": "newData.val() === 1900"
+      },
+      "r_magma": {
+       ".validate": "newData.val() === 2700"
+      },
+      "r_phoenix": {
+       ".validate": "newData.val() === 4600"
+      }
+     },
+     "$other": {
+      ".validate": false
+     }
+    },
+    "lastDig": {
+     ".write": "auth != null && auth.uid === $uid && newData.child('ts').val() === now && newData.child('id').isString() && !root.child('history').child($uid).child(newData.child('id').val()).exists() && newData.parent().parent().parent().child('history').child($uid).child(newData.child('id').val()).child('ts').val() === now",
+     "id": {
+      ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40"
+     },
+     "ts": {
+      ".validate": "newData.isNumber()"
+     },
+     "$other": {
+      ".validate": false
+     }
+    },
+    "imported": {
+     ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('ts').val() === now && newData.hasChildren(['ts', 'digs', 'coins', 'spent']) && newData.child('digs').isNumber() && newData.child('digs').val() % 1 === 0 && newData.child('digs').val() >= 0 && newData.child('digs').val() <= 2000 && newData.child('coins').isNumber() && newData.child('coins').val() % 1 === 0 && newData.child('coins').val() >= 0 && newData.child('coins').val() <= 20000 && (!root.child('users').child($uid).exists() || (root.child('users').child($uid).child('stats').child('digs').val() === 0 && !root.child('users').child($uid).child('lastBuy').exists())) && newData.child('coins').val() === newData.parent().child('coins').val() - (root.child('users').child($uid).child('coins').exists() ? root.child('users').child($uid).child('coins').val() : 0) && newData.child('coins').val() + newData.child('spent').child('digger').val() + newData.child('spent').child('skin').val() + newData.child('spent').child('trail').val() + newData.child('spent').child('reveal').val() <= newData.child('digs').val() * 700 && newData.child('coins').val() + newData.child('spent').child('digger').val() + newData.child('spent').child('skin').val() + newData.child('spent').child('trail').val() + newData.child('spent').child('reveal').val() <= 20000 && newData.parent().child('stats').child('digs').val() === newData.child('digs').val() && newData.parent().child('stats').child('best').val() <= 8400 && newData.parent().child('stats').child('totalDepth').val() <= newData.child('digs').val() * 8400 && newData.parent().child('stats').child('motherlodes').val() <= newData.child('digs').val() * 7 && newData.parent().child('stats').child('streak').val() <= newData.child('digs').val() && newData.parent().child('stats').child('mpGames').val() <= newData.child('digs').val() && (!newData.parent().child('stats').child('wins').child('1v1').exists() || newData.parent().child('stats').child('wins').child('1v1').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('losses').child('1v1').exists() || newData.parent().child('stats').child('losses').child('1v1').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('wins').child('2v2').exists() || newData.parent().child('stats').child('wins').child('2v2').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('losses').child('2v2').exists() || newData.parent().child('stats').child('losses').child('2v2').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('wins').child('3v3').exists() || newData.parent().child('stats').child('wins').child('3v3').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('losses').child('3v3').exists() || newData.parent().child('stats').child('losses').child('3v3').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('wins').child('1v1v1').exists() || newData.parent().child('stats').child('wins').child('1v1v1').val() <= newData.child('digs').val()) && (!newData.parent().child('stats').child('losses').child('1v1v1').exists() || newData.parent().child('stats').child('losses').child('1v1v1').val() <= newData.child('digs').val())",
+     "ts": {
+      ".validate": "newData.isNumber()"
+     },
+     "digs": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "coins": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0"
+     },
+     "spent": {
+      "$other": {
+       ".validate": false
+      },
+      "digger": {
+       ".validate": "newData.val() === (newData.parent().parent().parent().child('owned').child('d_worm').exists() ? 250 : 0) + (newData.parent().parent().parent().child('owned').child('d_cat').exists() ? 300 : 0) + (newData.parent().parent().parent().child('owned').child('d_mushroom').exists() ? 500 : 0) + (newData.parent().parent().parent().child('owned').child('d_penguin').exists() ? 650 : 0) + (newData.parent().parent().parent().child('owned').child('d_dwarf').exists() ? 950 : 0) + (newData.parent().parent().parent().child('owned').child('d_robot').exists() ? 1100 : 0) + (newData.parent().parent().parent().child('owned').child('d_tooth').exists() ? 1400 : 0) + (newData.parent().parent().parent().child('owned').child('d_golem').exists() ? 2200 : 0) + (newData.parent().parent().parent().child('owned').child('d_ghost').exists() ? 3000 : 0) + (newData.parent().parent().parent().child('owned').child('d_ufo').exists() ? 4000 : 0) + (newData.parent().parent().parent().child('owned').child('d_dragon').exists() ? 5200 : 0) + (newData.parent().parent().parent().child('owned').child('d_piggy').exists() ? 6000 : 0)"
+      },
+      "skin": {
+       ".validate": "newData.val() === (newData.parent().parent().parent().child('owned').child('s_rust').exists() ? 150 : 0) + (newData.parent().parent().parent().child('owned').child('s_candy').exists() ? 250 : 0) + (newData.parent().parent().parent().child('owned').child('s_midnight').exists() ? 300 : 0) + (newData.parent().parent().parent().child('owned').child('s_jade').exists() ? 400 : 0) + (newData.parent().parent().parent().child('owned').child('s_bumble').exists() ? 550 : 0) + (newData.parent().parent().parent().child('owned').child('s_frost').exists() ? 750 : 0) + (newData.parent().parent().parent().child('owned').child('s_porcelain').exists() ? 1100 : 0) + (newData.parent().parent().parent().child('owned').child('s_magma').exists() ? 2000 : 0) + (newData.parent().parent().parent().child('owned').child('s_gilded').exists() ? 3500 : 0)"
+      },
+      "trail": {
+       ".validate": "newData.val() === (newData.parent().parent().parent().child('owned').child('t_snow').exists() ? 150 : 0) + (newData.parent().parent().parent().child('owned').child('t_leaves').exists() ? 300 : 0) + (newData.parent().parent().parent().child('owned').child('t_embers').exists() ? 450 : 0) + (newData.parent().parent().parent().child('owned').child('t_bubbles').exists() ? 700 : 0) + (newData.parent().parent().parent().child('owned').child('t_coins').exists() ? 1100 : 0) + (newData.parent().parent().parent().child('owned').child('t_gems').exists() ? 2100 : 0) + (newData.parent().parent().parent().child('owned').child('t_rainbow').exists() ? 2800 : 0)"
+      },
+      "reveal": {
+       ".validate": "newData.val() === (newData.parent().parent().parent().child('owned').child('r_confetti').exists() ? 300 : 0) + (newData.parent().parent().parent().child('owned').child('r_geyser').exists() ? 600 : 0) + (newData.parent().parent().parent().child('owned').child('r_vortex').exists() ? 1200 : 0) + (newData.parent().parent().parent().child('owned').child('r_stars').exists() ? 1900 : 0) + (newData.parent().parent().parent().child('owned').child('r_magma').exists() ? 2700 : 0) + (newData.parent().parent().parent().child('owned').child('r_phoenix').exists() ? 4600 : 0)"
+      }
+     },
+     "$other": {
+      ".validate": false
+     }
+    },
+    "$other": {
+     ".validate": false
+    }
+   }
+  },
+  "history": {
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid",
+    ".indexOn": [
+     "ts"
+    ],
+    "$id": {
+     ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.hasChildren(['mode', 'packId', 'depth', 'tiers', 'coins', 'ts']) && newData.child('packId').val() === $id && ((!newData.child('old').exists() && newData.parent().parent().parent().child('users').child($uid).child('lastDig').child('ts').val() === now && newData.parent().parent().parent().child('users').child($uid).child('lastDig').child('id').val() === $id && newData.child('packId').isString() && newData.child('packId').val().length >= 2 && newData.child('packId').val().length <= 40 && root.child('seen').child($uid).child(newData.child('packId').val()).exists() && (!root.child('users').child($uid).child('lastDig').exists() || now - root.child('users').child($uid).child('lastDig').child('ts').val() >= 40000)) || (newData.child('old').val() === true && !root.child('users').child($uid).child('imported').exists() && newData.parent().parent().parent().child('users').child($uid).child('imported').child('ts').val() === now))",
+     ".validate": "newData.child('old').exists() || (newData.parent().parent().parent().child('users').child($uid).child('stats').child('digs').val() === root.child('users').child($uid).child('stats').child('digs').val() + 1 && newData.parent().parent().parent().child('users').child($uid).child('stats').child('totalDepth').val() === root.child('users').child($uid).child('stats').child('totalDepth').val() + newData.child('depth').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('motherlodes').val() === root.child('users').child($uid).child('stats').child('motherlodes').val() + (7 - newData.child('tiers').val().replace('5', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('tiers/0').val() === root.child('users').child($uid).child('stats').child('tiers/0').val() + (7 - newData.child('tiers').val().replace('0', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('tiers/1').val() === root.child('users').child($uid).child('stats').child('tiers/1').val() + (7 - newData.child('tiers').val().replace('1', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('tiers/2').val() === root.child('users').child($uid).child('stats').child('tiers/2').val() + (7 - newData.child('tiers').val().replace('2', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('tiers/3').val() === root.child('users').child($uid).child('stats').child('tiers/3').val() + (7 - newData.child('tiers').val().replace('3', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('tiers/4').val() === root.child('users').child($uid).child('stats').child('tiers/4').val() + (7 - newData.child('tiers').val().replace('4', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('tiers/5').val() === root.child('users').child($uid).child('stats').child('tiers/5').val() + (7 - newData.child('tiers').val().replace('5', '').length) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('best').val() === (newData.child('depth').val() > root.child('users').child($uid).child('stats').child('best').val() ? newData.child('depth').val() : root.child('users').child($uid).child('stats').child('best').val()) && newData.parent().parent().parent().child('users').child($uid).child('stats').child('mpGames').val() === root.child('users').child($uid).child('stats').child('mpGames').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('wins/1v1').val() === root.child('users').child($uid).child('stats').child('wins/1v1').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('losses/1v1').val() === root.child('users').child($uid).child('stats').child('losses/1v1').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('wins/2v2').val() === root.child('users').child($uid).child('stats').child('wins/2v2').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('losses/2v2').val() === root.child('users').child($uid).child('stats').child('losses/2v2').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('wins/3v3').val() === root.child('users').child($uid).child('stats').child('wins/3v3').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('losses/3v3').val() === root.child('users').child($uid).child('stats').child('losses/3v3').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('wins/1v1v1').val() === root.child('users').child($uid).child('stats').child('wins/1v1v1').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('losses/1v1v1').val() === root.child('users').child($uid).child('stats').child('losses/1v1v1').val() && (newData.child('mode').val() === 'daily' ? (newData.parent().parent().parent().child('users').child($uid).child('stats').child('lastDaily').val() === newData.child('day').val() && root.child('users').child($uid).child('stats').child('lastDaily').val() < newData.child('day').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('streak').val() === (root.child('users').child($uid).child('stats').child('lastDaily').val() === newData.child('day').val() - 1 ? root.child('users').child($uid).child('stats').child('streak').val() + 1 : 1)) : (newData.parent().parent().parent().child('users').child($uid).child('stats').child('lastDaily').val() === root.child('users').child($uid).child('stats').child('lastDaily').val() && newData.parent().parent().parent().child('users').child($uid).child('stats').child('streak').val() === root.child('users').child($uid).child('stats').child('streak').val())))",
+     "mode": {
+      ".validate": "newData.val() === 'solo' || (newData.val() === 'daily' && (newData.parent().child('old').exists() || (newData.parent().child('day').isNumber() && newData.parent().child('packId').val() === 'd' + newData.parent().child('day').val())))"
+     },
+     "packId": {
+      ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40"
+     },
+     "day": {
+      ".validate": "newData.isNumber() && newData.parent().child('mode').val() === 'daily' && newData.val() >= 1 && newData.val() % 1 === 0 && newData.val() <= (now - 1797984000000) / 86400000 + 1.6 && newData.val() >= (now - 1797984000000) / 86400000 - 0.6"
+     },
+     "tiers": {
+      ".validate": "newData.isString() && newData.val().length >= 7 && newData.val().length <= 7 && newData.val().matches(/^[-0-5]+$/)"
+     },
+     "old": {
+      ".validate": "newData.val() === true"
+     },
+     "depth": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 8400 && newData.val() >= ((7 - newData.parent().child('tiers').val().replace('0', '').length) * 15 + (7 - newData.parent().child('tiers').val().replace('1', '').length) * 80 + (7 - newData.parent().child('tiers').val().replace('2', '').length) * 200 + (7 - newData.parent().child('tiers').val().replace('3', '').length) * 420 + (7 - newData.parent().child('tiers').val().replace('4', '').length) * 750 + (7 - newData.parent().child('tiers').val().replace('5', '').length) * 1200) && newData.val() <= ((7 - newData.parent().child('tiers').val().replace('0', '').length) * 45 + (7 - newData.parent().child('tiers').val().replace('1', '').length) * 150 + (7 - newData.parent().child('tiers').val().replace('2', '').length) * 320 + (7 - newData.parent().child('tiers').val().replace('3', '').length) * 600 + (7 - newData.parent().child('tiers').val().replace('4', '').length) * 950 + (7 - newData.parent().child('tiers').val().replace('5', '').length) * 1200)"
+     },
+     "coins": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 700 && (newData.parent().child('old').exists() || newData.val() === ((7 - newData.parent().child('tiers').val().replace('0', '').length) * 4 + (7 - newData.parent().child('tiers').val().replace('1', '').length) * 8 + (7 - newData.parent().child('tiers').val().replace('2', '').length) * 16 + (7 - newData.parent().child('tiers').val().replace('3', '').length) * 30 + (7 - newData.parent().child('tiers').val().replace('4', '').length) * 50 + (7 - newData.parent().child('tiers').val().replace('5', '').length) * 90) + (newData.parent().child('tiers').val().contains('-') ? 0 : 20) + (newData.parent().child('mode').val() === 'daily' ? 50 : 0) && newData.parent().parent().parent().parent().child('users').child($uid).child('coins').val() === root.child('users').child($uid).child('coins').val() + newData.val())"
+     },
+     "ts": {
+      ".validate": "newData.isNumber() && (newData.val() === now || (newData.parent().child('old').exists() && newData.val() > 0 && newData.val() < now))"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   }
+  },
+  "seen": {
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid",
+    "$pack": {
+     ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.val() === now && $pack.length <= 40 && $pack.matches(/^[A-Za-z0-9_-]+$/)",
+     ".validate": "newData.isNumber()"
+    }
+   }
+  },
+  "daily": {
+   "$day": {
+    ".read": "query.orderByChild === 'depth' && query.limitToLast <= 100",
+    ".indexOn": [
+     "depth"
+    ],
+    "$uid": {
+     ".read": "auth != null && auth.uid === $uid",
+     ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('ts').val() === now && newData.child('name').val() === newData.parent().parent().parent().child('users').child($uid).child('name').val() && newData.child('dig').isString() && newData.parent().parent().parent().child('history').child($uid).child(newData.child('dig').val()).child('packId').val() === 'd' + $day && newData.parent().parent().parent().child('history').child($uid).child(newData.child('dig').val()).child('depth').val() === newData.child('depth').val()",
+     "name": {
+      ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 20"
+     },
+     "depth": {
+      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 8400"
+     },
+     "dig": {
+      ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40"
+     },
+     "ts": {
+      ".validate": "newData.isNumber()"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   }
+  },
+  "reports": {
+   "$id": {
+    ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('ts').val() === now && newData.hasChildren(['uid', 'ts', 'packId', 'qid', 'prompt', 'text'])",
+    "uid": {
+     ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128"
+    },
+    "ts": {
+     ".validate": "newData.isNumber()"
+    },
+    "packId": {
+     ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+    },
+    "qid": {
+     ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+    },
+    "prompt": {
+     ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 160"
+    },
+    "text": {
+     ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 90"
+    },
+    "$other": {
+     ".validate": false
+    }
+   }
+  },
+  "rooms": {
+   "$code": {
+    ".read": "auth != null && data.child('players').child(auth.uid).exists()",
+    "online": {
+     "$uid": {
+      ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('players').child($uid).exists() && newData.isBoolean()"
+     }
+    },
+    "away": {
+     "$uid": {
+      ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('players').child($uid).exists() && (!newData.exists() || newData.val() === now)"
+     }
+    }
+   }
+  },
+  "matches": {
+   "$id": {
+    "pub": {
+     ".read": "auth != null && data.child('players').child(auth.uid).exists()",
+     "online": {
+      "$uid": {
+       ".write": "auth != null && auth.uid === $uid && root.child('matches').child($id).child('pub').child('players').child($uid).exists() && newData.isBoolean()"
+      }
+     },
+     "away": {
+      "$uid": {
+       ".write": "auth != null && auth.uid === $uid && root.child('matches').child($id).child('pub').child('players').child($uid).exists() && (!newData.exists() || newData.val() === now)"
+      }
+     }
+    }
+   }
+  },
+  "queue": {
+   "$mode": {
+    "$uid": {
+     ".read": "auth != null && auth.uid === $uid",
+     ".write": "auth != null && auth.uid === $uid && data.exists() && !newData.exists()"
+    }
+   }
+  },
+  "active": {
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid"
+   }
+  },
+  "usage": {
+   ".read": true,
+   "solo": {
+    ".write": "auth != null && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+   }
+  },
+  "gc": {
+   "m": {
+    ".indexOn": ".value"
+   },
+   "r": {
+    ".indexOn": ".value"
+   }
+  }
+ }
+}

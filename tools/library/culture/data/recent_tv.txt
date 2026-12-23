@@ -1,0 +1,257 @@
+# title;country;year;genres;network;stars
+Squid Game;KR;2021;thriller,drama;Netflix;Lee Jung-jae,Jung Ho-yeon,Lee Byung-hun,Park Hae-soo
+Wednesday;US;2022;comedy,horror,fantasy;Netflix;Jenna Ortega,Emma Myers,Catherine Zeta-Jones
+Money Heist;ES;2017;crime,drama;Netflix;Úrsula Corberó,Álvaro Morte,Pedro Alonso
+Bridgerton;US;2020;historical,drama,romance;Netflix;Phoebe Dynevor,Regé-Jean Page,Jonathan Bailey,Nicola Coughlan
+Succession;US;2018;drama,comedy;HBO;Brian Cox,Jeremy Strong,Sarah Snook,Kieran Culkin
+The Mandalorian;US;2019;science fiction,action;Disney+;Pedro Pascal,Gina Carano
+The Last of Us;US;2023;drama,horror,action;HBO;Pedro Pascal,Bella Ramsey
+House of the Dragon;US;2022;fantasy,drama,action;HBO;Matt Smith,Emma D'Arcy,Olivia Cooke,Milly Alcock
+Ted Lasso;US;2020;comedy,sports;Apple TV+;Jason Sudeikis,Hannah Waddingham,Brett Goldstein
+Euphoria;US;2019;teen,drama;HBO;Zendaya,Sydney Sweeney,Jacob Elordi,Hunter Schafer
+The Witcher;US;2019;fantasy,drama,action;Netflix;Henry Cavill,Anya Chalotra,Freya Allan
+Emily in Paris;US;2020;comedy,romance,drama;Netflix;Lily Collins
+The Queen's Gambit;US;2020;drama;Netflix;Anya Taylor-Joy
+Ozark;US;2017;crime,drama;Netflix;Jason Bateman,Laura Linney,Julia Garner
+Mindhunter;US;2017;crime,drama;Netflix;Jonathan Groff
+Dahmer – Monster: The Jeffrey Dahmer Story;US;2022;crime,drama;Netflix;Evan Peters
+You;US;2018;thriller,drama;Netflix;Penn Badgley,Victoria Pedretti
+Virgin River;US;2019;romance,drama;Netflix;Alexandra Breckenridge
+Ginny & Georgia;US;2021;comedy,drama,teen;Netflix;Brianne Howey
+Cobra Kai;US;2018;martial arts,comedy,drama,action;Netflix;Ralph Macchio,William Zabka
+Heartstopper;GB;2022;teen,romance,drama;Netflix;Joe Locke,Kit Connor
+Sex Education;GB;2019;comedy,drama,teen;Netflix;Asa Butterfield,Gillian Anderson,Emma Mackey,Ncuti Gatwa
+Loki;US;2021;superhero,science fiction,action;Disney+;Tom Hiddleston,Owen Wilson
+WandaVision;US;2021;superhero,comedy,science fiction;Disney+;Elizabeth Olsen,Paul Bettany,Kathryn Hahn
+Moon Knight;US;2022;superhero,action;Disney+;Oscar Isaac
+Hawkeye;US;2021;superhero,action;Disney+;Jeremy Renner,Hailee Steinfeld
+The Falcon and the Winter Soldier;US;2021;superhero,action;Disney+;Anthony Mackie,Sebastian Stan
+Ms. Marvel;US;2022;superhero,teen;Disney+;Iman Vellani
+She-Hulk: Attorney at Law;US;2022;superhero,comedy;Disney+;Tatiana Maslany
+Agatha All Along;US;2024;superhero,fantasy;Disney+;Kathryn Hahn
+What If...?;US;2021;animated,superhero;Disney+;
+Andor;US;2022;science fiction,action,drama;Disney+;Diego Luna
+Ahsoka;US;2023;science fiction,action;Disney+;Rosario Dawson
+Obi-Wan Kenobi;US;2022;science fiction,action;Disney+;Ewan McGregor
+The Book of Boba Fett;US;2021;science fiction,action;Disney+;Temuera Morrison
+Percy Jackson and the Olympians;US;2023;fantasy,action;Disney+;Walker Scobell
+The Boys;US;2019;superhero,action,comedy;Prime Video;Karl Urban,Jack Quaid,Antony Starr
+Gen V;US;2023;superhero,action;Prime Video;
+Severance;US;2022;science fiction,thriller,drama;Apple TV+;Adam Scott,Britt Lower
+The Bear;US;2022;comedy,drama;FX;Jeremy Allen White,Ayo Edebiri
+Yellowstone;US;2018;western,drama;Paramount;Kevin Costner,Kelly Reilly
+1883;US;2021;western,drama;Paramount;Sam Elliott,Tim McGraw
+1923;US;2022;western,drama;Paramount;Harrison Ford,Helen Mirren
+Landman;US;2024;drama;Paramount;Billy Bob Thornton
+Tulsa King;US;2022;crime,drama;Paramount;Sylvester Stallone
+Only Murders in the Building;US;2021;mystery,comedy;Hulu;Steve Martin,Martin Short,Selena Gomez
+The White Lotus;US;2021;comedy,drama;HBO;Jennifer Coolidge,Murray Bartlett
+Chernobyl;GB;2019;historical,drama;HBO;Jared Harris,Stellan Skarsgård
+Watchmen;US;2019;superhero,drama;HBO;Regina King
+Reacher;US;2022;crime,action;Prime Video;Alan Ritchson
+Fallout;US;2024;science fiction,action,comedy;Prime Video;Ella Purnell,Walton Goggins
+Shōgun;US;2024;historical,drama;FX;Hiroyuki Sanada,Anna Sawai
+Baby Reindeer;GB;2024;drama,thriller;Netflix;Richard Gadd
+Adolescence;GB;2025;crime,drama;Netflix;Stephen Graham,Owen Cooper
+The Lord of the Rings: The Rings of Power;US;2022;fantasy,drama,action;Prime Video;Morfydd Clark
+The Wheel of Time;US;2021;fantasy,drama;Prime Video;Rosamund Pike
+Arcane;FR;2021;animated,science fiction,action;Netflix;
+Invincible;US;2021;animated,superhero;Prime Video;Steven Yeun
+Big Little Lies;US;2017;drama,mystery;HBO;Nicole Kidman,Reese Witherspoon,Shailene Woodley
+The Marvelous Mrs. Maisel;US;2017;comedy,drama;Prime Video;Rachel Brosnahan
+Fleabag;GB;2016;comedy,drama;BBC;Phoebe Waller-Bridge,Olivia Colman,Andrew Scott
+Killing Eve;GB;2018;thriller,drama;BBC;Sandra Oh,Jodie Comer
+Bodyguard;GB;2018;thriller,drama;BBC;Richard Madden,Keeley Hawes
+Normal People;IE;2020;romance,drama;BBC;Paul Mescal,Daisy Edgar-Jones
+Derry Girls;GB;2018;comedy,teen;Channel 4;Saoirse-Monica Jackson
+Ghosts;GB;2019;comedy,fantasy;BBC;
+The Traitors;GB;2022;reality;BBC;
+Slow Horses;GB;2022;spy,thriller,drama;Apple TV+;Gary Oldman
+The Gentlemen;GB;2024;crime,comedy;Netflix;Theo James
+Fool Me Once;GB;2024;thriller;Netflix;Michelle Keegan
+Rivals;GB;2024;drama;Disney+;David Tennant
+All Creatures Great and Small;GB;2020;drama;Channel 5;
+It's a Sin;GB;2021;drama;Channel 4;Olly Alexander
+Lupin;FR;2021;crime,mystery;Netflix;Omar Sy
+Call My Agent!;FR;2015;comedy;France 2;
+Dark;DE;2017;science fiction,thriller;Netflix;
+Élite;ES;2018;teen,thriller,drama;Netflix;
+The House of Flowers;MX;2018;comedy,drama;Netflix;
+Alice in Borderland;JP;2020;science fiction,thriller;Netflix;
+Crash Landing on You;KR;2019;romance,comedy,drama;tvN;Hyun Bin,Son Ye-jin
+Extraordinary Attorney Woo;KR;2022;legal,drama;ENA;Park Eun-bin
+All of Us Are Dead;KR;2022;horror,action;Netflix;
+Kingdom;KR;2019;horror,historical;Netflix;
+Itaewon Class;KR;2020;drama;JTBC;Park Seo-joon
+Vincenzo;KR;2021;crime,comedy;tvN;Song Joong-ki
+Hometown Cha-Cha-Cha;KR;2021;romance,comedy;tvN;
+The Glory;KR;2022;thriller,drama;Netflix;Song Hye-kyo
+Business Proposal;KR;2022;romance,comedy;SBS;
+True Beauty;KR;2020;romance,comedy;tvN;Cha Eun-woo
+Hospital Playlist;KR;2020;medical,drama;tvN;
+It's Okay to Not Be Okay;KR;2020;romance,drama;tvN;Kim Soo-hyun,Seo Yea-ji
+Reply 1988;KR;2015;comedy,drama;tvN;Park Bo-gum
+The World of the Married;KR;2020;drama;JTBC;
+Sky Castle;KR;2018;drama;JTBC;
+Hellbound;KR;2021;horror,fantasy;Netflix;
+Sweet Home;KR;2020;horror;Netflix;
+My Name;KR;2021;crime,action;Netflix;
+Queen of Tears;KR;2024;romance,drama;tvN;Kim Soo-hyun,Kim Ji-won
+Lovely Runner;KR;2024;romance,fantasy;tvN;
+When Life Gives You Tangerines;KR;2025;romance,drama;Netflix;IU,Park Bo-gum
+What's Wrong with Secretary Kim;KR;2018;romance,comedy;tvN;Park Seo-joon,Park Min-young
+Sacred Games;IN;2018;crime,thriller;Netflix;Saif Ali Khan,Nawazuddin Siddiqui
+Mirzapur;IN;2018;crime,action;Prime Video;Pankaj Tripathi,Ali Fazal
+The Family Man;IN;2019;spy,action;Prime Video;Manoj Bajpayee
+Scam 1992;IN;2020;drama,crime;SonyLIV;Pratik Gandhi
+Panchayat;IN;2020;comedy,drama;Prime Video;Jitendra Kumar
+Kota Factory;IN;2019;comedy,drama;Netflix;Jitendra Kumar
+Delhi Crime;IN;2019;crime;Netflix;Shefali Shah
+Made in Heaven;IN;2019;drama;Prime Video;
+Paatal Lok;IN;2020;crime;Prime Video;Jaideep Ahlawat
+Aspirants;IN;2021;drama;Prime Video;
+Farzi;IN;2023;crime;Prime Video;Shahid Kapoor
+Asur;IN;2020;crime,thriller;JioCinema;Arshad Warsi
+Special Ops;IN;2020;spy;Hotstar;Kay Kay Menon
+Rocket Boys;IN;2022;historical,drama;SonyLIV;
+Heeramandi;IN;2024;historical,drama;Netflix;Manisha Koirala,Sonakshi Sinha
+Gullak;IN;2019;comedy;SonyLIV;
+Anupamaa;IN;2020;drama,soap;Star Plus;Rupali Ganguly
+Shark Tank India;IN;2021;reality;Sony;
+Four More Shots Please!;IN;2019;comedy;Prime Video;
+Demon Slayer: Kimetsu no Yaiba;JP;2019;anime,animated,action;Netflix;
+Jujutsu Kaisen;JP;2020;anime,animated,action;Crunchyroll;
+Spy × Family;JP;2022;anime,animated,comedy;Crunchyroll;
+Chainsaw Man;JP;2022;anime,animated,action;Crunchyroll;
+Vinland Saga;JP;2019;anime,animated,historical;Netflix;
+Dr. Stone;JP;2019;anime,animated;Crunchyroll;
+Black Clover;JP;2017;anime,animated,fantasy;Crunchyroll;
+The Promised Neverland;JP;2019;anime,animated;Crunchyroll;
+Frieren: Beyond Journey's End;JP;2023;anime,animated,fantasy;Crunchyroll;
+Solo Leveling;JP;2024;anime,animated,fantasy;Crunchyroll;
+Dandadan;JP;2024;anime,animated;Netflix;
+Blue Lock;JP;2022;anime,animated,sports;Crunchyroll;
+Oshi no Ko;JP;2023;anime,animated;Crunchyroll;
+That Time I Got Reincarnated as a Slime;JP;2018;anime,animated,fantasy;Crunchyroll;
+Bluey;AU;2018;animated,children's;ABC;
+Heartbreak High;AU;2022;teen,comedy;Netflix;
+CoComelon;US;2018;animated,children's;YouTube;
+Ada Twist, Scientist;US;2021;animated,children's;Netflix;
+Gabby's Dollhouse;US;2021;animated,children's;Netflix;
+The Owl House;US;2020;animated,fantasy;Disney Channel;
+Amphibia;US;2019;animated;Disney Channel;
+Hilda;GB;2018;animated;Netflix;
+Star Wars: The Bad Batch;US;2021;animated;Disney+;
+Big Mouth;US;2017;animated,comedy;Netflix;
+Disenchantment;US;2018;animated,comedy;Netflix;
+Hazbin Hotel;US;2024;animated,comedy,musical;Prime Video;
+Love, Death & Robots;US;2019;animated,science fiction;Netflix;
+Tiger King;US;2020;documentary;Netflix;
+The Last Dance;US;2020;documentary,sports;Netflix;Michael Jordan
+Formula 1: Drive to Survive;GB;2019;documentary,sports;Netflix;
+Love Is Blind;US;2020;reality,romance;Netflix;
+Too Hot to Handle;US;2020;reality;Netflix;
+Selling Sunset;US;2019;reality;Netflix;
+The Masked Singer;US;2019;reality,music;Fox;
+Is It Cake?;US;2022;reality;Netflix;
+Physical: 100;KR;2023;reality;Netflix;
+The Haunting of Hill House;US;2018;horror,drama;Netflix;Victoria Pedretti,Carla Gugino
+The Haunting of Bly Manor;US;2020;horror,drama;Netflix;
+Midnight Mass;US;2021;horror;Netflix;
+The Fall of the House of Usher;US;2023;horror;Netflix;
+Locke & Key;US;2020;fantasy,horror;Netflix;
+Shadow and Bone;US;2021;fantasy;Netflix;Ben Barnes
+The Umbrella Academy;US;2019;superhero;Netflix;Elliot Page,Tom Hopper
+Lost in Space;US;2018;science fiction;Netflix;
+Altered Carbon;US;2018;science fiction;Netflix;Joel Kinnaman
+Russian Doll;US;2019;comedy;Netflix;Natasha Lyonne
+Dead to Me;US;2019;comedy;Netflix;Christina Applegate
+Unbelievable;US;2019;crime;Netflix;Kaitlyn Dever
+Inventing Anna;US;2022;drama;Netflix;Julia Garner
+Maid;US;2021;drama;Netflix;Margaret Qualley
+Outer Banks;US;2020;teen,action;Netflix;Chase Stokes
+Never Have I Ever;US;2020;teen,comedy;Netflix;Maitreyi Ramakrishnan
+The Summer I Turned Pretty;US;2022;teen,romance;Prime Video;Lola Tung
+One Piece;US;2023;action,fantasy;Netflix;Iñaki Godoy
+Avatar: The Last Airbender;US;2024;fantasy,action;Netflix;
+The Night Agent;US;2023;action,thriller;Netflix;
+The Diplomat;US;2023;drama;Netflix;Keri Russell
+Griselda;US;2024;crime;Netflix;Sofía Vergara
+Ripley;US;2024;thriller;Netflix;Andrew Scott
+3 Body Problem;US;2024;science fiction;Netflix;Benedict Wong
+Beef;US;2023;comedy,drama;Netflix;Steven Yeun,Ali Wong
+Nobody Wants This;US;2024;comedy,romance;Netflix;Kristen Bell,Adam Brody
+Squid Game: The Challenge;GB;2023;reality;Netflix;
+Mare of Easttown;US;2021;crime;HBO;Kate Winslet
+Hacks;US;2021;comedy;HBO;Jean Smart
+And Just Like That...;US;2021;comedy;HBO;Sarah Jessica Parker
+The Gilded Age;US;2022;historical;HBO;
+Lovecraft Country;US;2020;horror;HBO;
+Barry;US;2018;comedy,crime;HBO;Bill Hader
+The Penguin;US;2024;crime,superhero;HBO;Colin Farrell
+Dune: Prophecy;US;2024;science fiction;HBO;
+The Pitt;US;2025;medical,drama;HBO;Noah Wyle
+Peacemaker;US;2022;superhero,comedy;HBO;John Cena
+Harley Quinn;US;2019;animated,superhero,comedy;HBO;Kaley Cuoco
+The Flight Attendant;US;2020;thriller,comedy;HBO;Kaley Cuoco
+Abbott Elementary;US;2021;comedy;ABC;Quinta Brunson
+Young Sheldon;US;2017;comedy;CBS;Iain Armitage
+The Good Doctor;US;2017;medical,drama;ABC;Freddie Highmore
+The Rookie;US;2018;crime,drama;ABC;Nathan Fillion
+9-1-1;US;2018;drama,action;Fox;Angela Bassett
+Station 19;US;2018;drama;ABC;
+New Amsterdam;US;2018;medical,drama;NBC;Ryan Eggold
+FBI;US;2018;crime;CBS;
+Manifest;US;2018;mystery,drama;Netflix;
+Tracker;US;2024;crime;CBS;Justin Hartley
+Matlock;US;2024;legal;CBS;Kathy Bates
+Star Trek: Discovery;US;2017;science fiction;CBS;Sonequa Martin-Green
+Star Trek: Picard;US;2020;science fiction;CBS;Patrick Stewart
+Star Trek: Strange New Worlds;US;2022;science fiction;Paramount;Anson Mount
+Foundation;US;2021;science fiction;Apple TV+;Jared Harris
+For All Mankind;US;2019;science fiction;Apple TV+;
+Silo;US;2023;science fiction;Apple TV+;Rebecca Ferguson
+The Morning Show;US;2019;drama;Apple TV+;Jennifer Aniston,Reese Witherspoon
+Shrinking;US;2023;comedy;Apple TV+;Jason Segel,Harrison Ford
+Pluribus;US;2025;science fiction;Apple TV+;Rhea Seehorn
+What We Do in the Shadows;US;2019;comedy,horror;FX;Matt Berry
+Pose;US;2018;drama;FX;Billy Porter
+Alien: Earth;US;2025;science fiction,horror;FX;
+Good Omens;GB;2019;fantasy,comedy;Prime Video;David Tennant,Michael Sheen
+Clarkson's Farm;GB;2021;documentary,reality;Prime Video;Jeremy Clarkson
+Jack Ryan;US;2018;spy,action;Prime Video;John Krasinski
+Upload;US;2020;comedy,science fiction;Prime Video;
+Hunters;US;2020;drama;Prime Video;Al Pacino
+The Terminal List;US;2022;action;Prime Video;Chris Pratt
+Citadel;US;2023;spy,action;Prime Video;Priyanka Chopra,Richard Madden
+Mr. & Mrs. Smith;US;2024;spy,comedy;Prime Video;Donald Glover,Maya Erskine
+Daisy Jones & the Six;US;2023;drama,music;Prime Video;Riley Keough
+The Great;US;2020;comedy,historical;Hulu;Elle Fanning,Nicholas Hoult
+Little Fires Everywhere;US;2020;drama;Hulu;Reese Witherspoon,Kerry Washington
+The Dropout;US;2022;drama;Hulu;Amanda Seyfried
+Pam & Tommy;US;2022;drama;Hulu;Lily James,Sebastian Stan
+Paradise;US;2025;thriller;Hulu;Sterling K. Brown
+Yellowjackets;US;2021;thriller,horror;Showtime;Juliette Lewis,Christina Ricci
+Dexter: New Blood;US;2021;crime;Showtime;Michael C. Hall
+Your Honor;US;2020;crime,legal;Showtime;Bryan Cranston
+Chucky;US;2021;horror;Syfy;
+Interview with the Vampire;US;2022;horror;AMC;
+Halo;US;2022;science fiction,action;Paramount;Pablo Schreiber
+Borgen;DK;2010;political,drama;Netflix;Sidse Babett Knudsen
+Ragnarok;NO;2020;fantasy;Netflix;
+Young Royals;SE;2021;teen,romance;Netflix;
+Snabba Cash;SE;2021;crime;Netflix;
+Fauda;IL;2015;action,thriller;Netflix;
+Kleo;DE;2022;spy;Netflix;
+The Empress;DE;2022;historical;Netflix;
+1899;DE;2022;mystery;Netflix;
+Barbarians;DE;2020;historical;Netflix;
+The Innocent;ES;2021;thriller;Netflix;
+Berlin;ES;2023;crime;Netflix;Pedro Alonso
+Who Killed Sara?;MX;2021;thriller;Netflix;
+Club de Cuervos;MX;2015;comedy;Netflix;
+La reina del sur;MX;2011;crime;Telemundo;Kate del Castillo
+3%;BR;2016;science fiction;Netflix;
+Sintonia;BR;2019;drama;Netflix;
+The Untamed;CN;2019;fantasy;Tencent Video;Xiao Zhan,Wang Yibo
+Blood & Water;ZA;2020;teen;Netflix;

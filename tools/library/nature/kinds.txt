@@ -1,0 +1,616 @@
+# prompt (without "Name ") | category | q | synsets (+ union, -tag = drop that subtree, !tag = drop only that node)
+## things
+a tool|everyday|5|tool.1 power_tool.1
+a hand tool|everyday|4|hand_tool.1
+a machine|everyday|5|machine.1 -web_site.1
+a household appliance|everyday|5|home_appliance.1 kitchen_appliance.1
+a kitchen utensil|everyday|5|kitchen_utensil.1
+a piece of kitchen equipment|everyday|5|kitchen_appliance.1 cooking_utensil.1 cutlery.2 oven.1 stove.1
+a container|everyday|5|container.1 -vehicle.1 -wheeled_vehicle.1
+something that can hold a liquid|everyday|5|vessel.3 bottle.1 glass.2 cup.1
+a type of bag|everyday|5|bag.1 baggage.1 bag.4
+a type of box|everyday|4|box.1
+a type of bottle or jar|everyday|4|bottle.1 jar.1 jug.1
+a piece of furniture|everyday|5|furniture.1
+something you can sit on|everyday|5|seat.3 chair.1 sofa.1
+a type of chair|everyday|4|chair.1
+a type of table or desk|everyday|4|table.2 desk.1
+a type of bed or something to sleep on|everyday|4|bed.1 bedroom_furniture.1 bedclothes.1 mattress.1
+a type of lamp or light|everyday|4|source_of_illumination.1 lamp.1 light.2
+something that tells the time|everyday|4|timepiece.1 clock.1 watch.1
+a type of knife|everyday|4|knife.1 dagger.1
+something used for cutting|everyday|5|cutting_implement.1 knife.1 saw.2 scissors.1
+something used to fasten things together|everyday|4|fastener.2 adhesive_material.1
+a type of rope, cord or string|everyday|3|cord.1 rope.1
+a type of knot|everyday|3|knot.2
+a type of stick or pole|everyday|3|stick.1 pole.1 rod.1
+a type of lock, bolt or latch|everyday|3|lock.1 latch.1 bolt.3 fastener.2 -clothes_fastener.1 -nail.2 -screw.4 -knot.2 -pin.9 -clip.3
+something you use to clean|everyday|5|cleansing_agent.1 cleaning_implement.1 cleaning_equipment.1 brush.2
+a toiletry or cosmetic|everyday|5|toiletry.1 cosmetic.1 makeup.1
+something you might find in a bathroom|everyday|5|toiletry.1 plumbing_fixture.1 towel.1 bathtub.1 bath_linen.1 soap.1 toothbrush.1
+a toy|everyday|5|plaything.1 doll.1
+a type of ball|sport|4|ball.1
+a piece of sports equipment|sport|5|sports_equipment.1 ball.1
+a piece of golf equipment|sport|3|golf_equipment.1 golf_club.2 iron.3 wood.8
+a type of trap or snare|everyday|3|trap.1
+a type of handle, knob or lever|everyday|3|handle.1 lever.1
+a type of pump|science|2|pump.1
+a type of wheel|everyday|3|wheel.1
+a type of engine or motor|science|3|motor.1 engine.1
+an electrical device|science|4|electrical_device.1
+a piece of electronic equipment|science|4|electronic_equipment.1 electronic_device.1
+a type of computer|science|4|computer.1 digital_computer.1 -web_site.1 -chat_room.1
+a measuring instrument|science|4|measuring_instrument.1
+a scientific instrument|science|3|scientific_instrument.1 magnifier.1
+a device with a lens or mirror|science|3|optical_device.1 optical_instrument.1
+a type of lens|science|2|lens.1
+a type of meter or gauge|science|3|meter.2 gauge.1
+a medical instrument|body|3|medical_instrument.1 surgical_instrument.1
+a bandage, splint or dressing|body|3|dressing.4 bandage.1 splint.2 cast.6
+a piece of photographic equipment|science|3|photographic_equipment.1 camera.1
+something that makes a warning signal|everyday|3|signaling_device.1 alarm.2 bell.1 warning_signal.1
+a type of weapon|history|4|weapon.1
+a type of gun|history|3|gun.1 firearm.1
+a weapon with a blade|history|3|sword.1 dagger.1 spear.1 pike.4 ax.1 bayonet.1 lance.1 halberd.1 cutlass.1
+a piece of armour|history|3|armor_plate.1 body_armor.1 shield.2 helmet.2 armor.1
+a type of fort or defensive structure|history|3|defensive_structure.1 fortification.1
+a container used for food or drink|food|5|crockery.1 tableware.1 glass.2 cup.1 bottle.1
+a piece of tableware|everyday|4|tableware.1
+a type of glass, cup or mug|everyday|4|glass.2 cup.1 mug.4 drinking_vessel.1
+a pot, pan or cooking vessel|everyday|5|cooking_utensil.1 pan.1 pot.1
+a type of oven, stove or furnace|everyday|3|furnace.1 oven.1 stove.1 stove.2 kiln.1
+something used to write or draw|everyday|5|writing_implement.1 pen.1 pencil.1 crayon.1
+a type of card|everyday|4|card.1 greeting_card.1 credit_card.1 identity_card.1 postcard.1
+a type of pipe or tube|everyday|3|tube.1 pipe.2
+a type of filter, sieve or strainer|everyday|2|filter.1 strainer.1
+a type of padding or cushion|everyday|3|padding.1 cushion.3 pad.4
+a decoration or ornament|everyday|4|decoration.1
+a piece of jewellery|everyday|5|jewelry.1 adornment.1 gem.2
+a gemstone|nature|5|gem.2 transparent_gem.1 opaque_gem.1
+a type of flag or banner|culture|3|flag.1 emblem.1
+a storage device for computer data|science|3|memory_device.1
+a garden tool|everyday|4|garden_tool.1 hand_tool.1 -hammer.2 -wrench.3 -screwdriver.1 -pliers.1 -file.4 -awl.1 -brace.2 -saw.2
+a wrench, spanner or screwdriver|everyday|2|wrench.3 screwdriver.1 pliers.1
+a type of hammer, axe or saw|everyday|3|hammer.2 ax.1 saw.2 hammer.4
+a power tool|everyday|4|power_tool.1 drill.1
+a farm machine or farm tool|everyday|3|farm_machine.1 plow.1 tractor.1 harvester.2 hand_tool.1 -wrench.3 -screwdriver.1 -pliers.1
+a type of paint, varnish or coating|everyday|3|coating.1 paint.1 varnish.1
+a type of brush or broom|everyday|3|brush.2 broom.1 applicator.1
+## clothes
+an item of clothing|everyday|5|clothing.1 -armor_plate.1
+something worn on the feet or legs|everyday|5|footwear.2 footwear.1 hosiery.1 stocking.1 legging.1 shoe.1
+a type of shoe or boot|everyday|5|shoe.1 boot.1 footwear.2
+something worn on the head|everyday|5|headdress.1 hat.1 cap.1 helmet.2 head_covering.1
+a type of hat or cap|everyday|5|hat.1 cap.1
+a type of coat or jacket|everyday|5|coat.1 jacket.1 overcoat.2
+a type of jacket|everyday|3|jacket.1
+something worn over other clothes|everyday|4|overgarment.1
+a type of cloak, cape or shawl|everyday|2|cloak.2 shawl.1 cloak.1 scarf.1
+a type of trousers or shorts|everyday|4|trousers.1 pant.1
+a type of dress or skirt|everyday|5|dress.1 skirt.2 skirt.1
+an item of women's clothing|everyday|5|woman's_clothing.1
+an item of underwear or nightwear|everyday|4|undergarment.1 nightwear.1
+a type of shirt, top or sweater|everyday|4|shirt.1 sweater.1 blouse.1 top.10
+an item of protective clothing|everyday|4|protective_garment.1 helmet.2 glove.1 glove.2 mask.4
+a type of outfit or costume|everyday|4|attire.1 suit.1 uniform.1 costume.1 costume.2
+something worn around the neck|everyday|4|neckwear.1 necklace.1 collar.1 scarf.1 necktie.1 collar.2 collar.4
+part of a piece of clothing|everyday|4|collar.1 sleeve.1 pocket.1 cloth_covering.1 button.1 lining.1 hem.1 neckline.1 piece_of_cloth.1 -bandage.1 -sail.1 -linen.3 -towel.1
+a fabric or textile|everyday|4|fabric.1
+a type of leather, hide or fur|everyday|3|animal_skin.1 leather.1 fur.1 fur.2
+a type of thread, yarn or fibre|everyday|3|thread.1 fiber.1 natural_fiber.1 synthetic_fiber.1 yarn.2
+a sewing or knitting stitch|everyday|2|stitch.1 sewing_stitch.1 embroidery_stitch.1 knit_stitch.1
+a type of needlework or handicraft|everyday|3|needlework.1 handicraft.1 handicraft.2 embroidery.2
+an item of household linen or bedding|everyday|4|linen.3 bedclothes.1 towel.1 bedding.1
+a type of carpet, rug or floor covering|everyday|3|floor_cover.1 rug.1 flooring.1 mat.1
+## vehicles
+a vehicle|everyday|5|vehicle.1 -rocket.1
+a vehicle with wheels|everyday|5|wheeled_vehicle.1
+a motor vehicle|everyday|5|motor_vehicle.1
+a type of car|everyday|5|car.1 car.2 -car.2
+a type of truck, van or lorry|everyday|4|truck.1 van.5 van.1 trailer.4
+a type of train or railway carriage|everyday|3|car.2 train.1 locomotive.1
+a type of ship|everyday|4|ship.1
+a type of boat|everyday|5|boat.1 small_boat.1
+a type of warship or military vessel|history|3|warship.1 submarine.1 military_vehicle.1 -tank.1 -armored_vehicle.1
+a type of sailing boat or ship|everyday|3|sailing_vessel.1 sailboat.1
+a type of sail|everyday|2|sail.1
+a military vehicle|history|3|military_vehicle.1 warship.1 warplane.1
+a type of aircraft|everyday|4|aircraft.1
+a type of cart, wagon or carriage|history|3|wagon.1 horse-drawn_vehicle.1 carriage.2 cart.1 handcart.1
+a horse-drawn vehicle|history|3|horse-drawn_vehicle.1
+a form of public transport|everyday|4|public_transport.1 bus.1 train.1 taxi.1
+a part of a car|everyday|5|~car.1 ~motor_vehicle.1 ~automobile_engine.1 ~wheeled_vehicle.1 ~self-propelled_vehicle.1 ~engine.1 ~internal-combustion_engine.1 +window.7 auto_accessory.1 brake.1
+a part of a ship|everyday|4|~ship.1 ~vessel.2 ~sailing_vessel.1 deck.1 mast.1 spar.2 sail.1 ~boat.1 ~craft.2
+a part of an aircraft|everyday|4|~aircraft.1 ~airplane.1 ~helicopter.1 ~heavier-than-air_craft.1 airfoil.1 ~craft.2 ~vehicle.1 landing_gear.1
+## buildings and places
+a type of building|places|5|building.1
+a type of house or home|places|5|house.1 dwelling.1 housing.1 living_quarters.1
+a type of room|places|5|room.1
+a type of shop|places|5|shop.1 mercantile_establishment.1
+a type of business you can visit|places|4|place_of_business.1 restaurant.1
+a type of restaurant or cafe|food|5|restaurant.1 cafeteria.1 bar.1
+a place where people work|places|4|workplace.1
+a place of worship|culture|4|place_of_worship.1 church.2 temple.1 temple.2 shrine.1 religious_residence.1
+a type of school or college|places|4|school.1 educational_institution.1 college.1 university.1
+a type of factory or industrial plant|places|3|plant.1 factory.1 mill.4
+a type of tower|places|3|tower.1
+a type of bridge|places|3|bridge.1 span.5 overpass.1
+a type of road or street|places|4|road.1 street.1 thoroughfare.1
+a type of path, track or walkway|places|3|path.2 path.4 walk.5 track.4 passageway.1
+a type of door or gate|everyday|4|movable_barrier.1 door.1 gate.1
+a type of window|everyday|3|window.1 windowpane.1 window.7
+a type of roof or ceiling|everyday|2|roof.1 ceiling.1 dome.4
+a type of wall, fence or barrier|everyday|3|barrier.1 fence.1 wall.1 wall.6
+a type of tent or shelter|everyday|3|tent.1 shelter.1 canopy.3 shelter.2
+a type of garden or park|places|4|garden.1 park.2 park.1 yard.2
+a type of station|places|3|station.1
+a place where things are stored|places|4|depository.1 storehouse.1 storage_space.1 storeroom.1
+a hole or trench dug in the ground|places|3|excavation.3 ditch.1 ditch.2 mine.1 tunnel.1 well.1
+a farm, or a building found on a farm|places|4|farm.1 farm_building.1 outbuilding.1 barn.1
+a part of a building|places|5|~building.1 ~house.1 ~dwelling.1 room.1 structural_member.1 roof.1 door.1 window.1 stairway.1 wall.1
+a building material|everyday|5|building_material.1
+## art
+a type of picture or image|culture|3|picture.1 painting.1 graphic_art.1 drawing.2 photograph.1 print.2
+a type of painting|culture|3|painting.1 painting.2
+a type of sculpture or statue|culture|3|sculpture.1 statue.1 carving.1
+a type of artwork|culture|4|art.1
+a type of pottery, china or ceramic|culture|2|pottery.1 ceramic.1 ceramic_ware.1 porcelain.1
+## music
+a musical instrument|music|5|musical_instrument.1
+a wind instrument|music|4|wind_instrument.1
+a stringed instrument|music|5|stringed_instrument.1
+a percussion instrument|music|4|percussion_instrument.1 drum.1
+a keyboard instrument|music|4|keyboard_instrument.1 organ.3 organ.5 piano.1 clavier.1
+a type of musical piece|music|3|musical_composition.1
+a type of song|music|4|song.1 vocal_music.1 vocal_music.2
+a type of dance|music|5|dancing.1 social_dancing.1 dance.1 folk_dancing.1
+a folk dance|music|3|folk_dancing.1 country-dance.1 square_dance.1
+a ballroom or Latin dance|music|4|ballroom_dancing.1 social_dancing.1 -folk_dancing.1 -country-dance.1
+a type of musician|music|5|musician.1
+a type of singer|music|4|singer.1
+a type of band or musical group|music|4|musical_organization.1
+a style of music|music|5|music_genre.1 popular_music.1
+a musical term or direction|music|3|musical_notation.1 tempo.1 musical_note.1
+## food and drink
+something you can eat|food|5|food.2 -beverage.1 -vitamin.1 -nutriment.1 baked_goods.1 meat.1 edible_fruit.1 vegetable.1 dish.2 sweet.3 dairy_product.1 condiment.1 seafood.1
+a drink|food|5|beverage.1
+an alcoholic drink|food|5|alcohol.1
+a cooked dish|food|5|dish.2
+an ingredient used in cooking|food|5|ingredient.3 flavorer.1 vegetable.1 edible_fat.1
+something you can bake|food|5|baked_goods.1
+a herb, spice or flavouring|food|5|flavorer.1 spice.2 herb.2 -sauce.1
+a type of meat|food|5|meat.1
+a cut of meat|food|3|cut.6
+a fruit|food|5|edible_fruit.1
+a vegetable|food|5|vegetable.1
+a condiment|food|4|condiment.1
+a type of seafood|food|5|seafood.1
+a type of bread|food|5|bread.1 bun.1
+a type of cake|food|5|cake.3
+a sweet or candy|food|5|sweet.3 candy.1
+a dessert|food|5|dessert.1 frozen_dessert.1 pie.1 pudding.2
+a dairy product|food|5|dairy_product.1 cheese.1 milk.1
+a cheese|food|5|cheese.1
+a sauce|food|5|sauce.1 dip.1 gravy.1
+a type of wine|food|4|wine.1
+a cocktail or mixed drink|food|4|mixed_drink.1 cocktail.1
+a fish people eat|food|5|fish.2 saltwater_fish.1 freshwater_fish.1 food_fish.1
+a pastry|food|5|pastry.2 pie.1
+a soup|food|5|soup.1
+a spirit or liquor|food|4|liquor.1 liqueur.1
+a liqueur|food|3|liqueur.1
+a leafy herb used in cooking|food|4|herb.2
+a bean, pea or lentil|food|4|legume.3 bean.1
+a type of meal|food|4|meal.1 repast.1
+a leafy green vegetable|food|4|greens.1 salad_green.1 cruciferous_vegetable.1 lettuce.3
+a cookie or biscuit|food|5|cookie.1 biscuit.1 cracker.1
+a stew or casserole|food|4|stew.2 casserole.1
+a shellfish or crustacean you can eat|food|4|shellfish.1 crustacean.1
+a type of pasta or noodle|food|5|pasta.2 noodle.1 pasta.1
+a variety of apple|food|4|apple.1 eating_apple.1 cooking_apple.1
+a root vegetable|food|4|root_vegetable.1 potato.1 turnip.2 beet.2 carrot.1
+a type of pie or tart|food|5|pie.1 tart.3
+a sweetener or type of sugar|food|3|sweetening.1 sugar.1 syrup.1
+a cooking fat or oil|food|4|edible_fat.1 oil.3 vegetable_oil.1 butter.1 margarine.1
+a snack|food|5|snack_food.1 cracker.1 cookie.1 edible_nut.1
+a cereal or grain|food|4|grain.2 cereal.1 cereal.3 breakfast_food.1
+an edible nut|food|5|edible_nut.1 nut.1
+a type of diet|food|4|diet.1 diet.2 diet.3
+a bird people eat|food|4|bird.2 poultry.2 wildfowl.1 poultry.1
+a berry|food|5|berry.1 berry.2 berry.3
+a citrus fruit|food|4|citrus.1 citrus.2
+something you can spread on bread|food|5|spread.5 confiture.1 cheese.1 butter.1 margarine.1
+a type of milk or cream|food|4|milk.1 cream.2 yogurt.1
+a salad or salad dressing|food|4|salad.1 dressing.1 salad_dressing.1 salad_green.1
+a type of beer or ale|food|4|beer.1 ale.1 brew.1
+a type of sausage or cured meat|food|4|sausage.1 ham.1 cold_cuts.1 pork.1
+a cut or kind of beef, pork or lamb|food|3|beef.2 pork.1 lamb.5 cut_of_beef.1 cut_of_pork.1 cut_of_lamb.1 cut_of_mutton.1
+offal or organ meat|food|3|variety_meat.1 organs.1
+a tea, coffee or other hot drink|food|4|tea.1 coffee.1 herb_tea.1 tea.5 cocoa.1
+a soft drink or juice|food|5|soft_drink.1 fruit_juice.1 fruit_drink.1 juice.1
+a hot or cold sandwich|food|5|sandwich.1
+a type of jam, jelly or preserve|food|3|confiture.1 conserve.1
+## animals
+a mammal|nature|5|mammal.1
+a bird|nature|5|bird.1
+a fish|nature|5|fish.1
+an insect|nature|5|insect.1
+a reptile|nature|5|reptile.1
+an amphibian|nature|4|amphibian.3
+an animal without a backbone|nature|4|invertebrate.1
+an animal with a backbone|nature|4|chordate.1
+a hoofed animal|nature|4|ungulate.1
+a water bird|nature|4|aquatic_bird.1
+a songbird|nature|4|oscine.1
+a rodent|nature|4|rodent.1
+a wading bird|nature|3|wading_bird.1
+a snake|nature|5|snake.1
+a venomous snake|nature|4|elapid.1 viper.1 rattlesnake.1
+a game bird|nature|3|game_bird.1 grouse.2 pheasant.1
+a primate|nature|4|primate.2
+a monkey|nature|4|monkey.1
+a butterfly or moth|nature|4|lepidopterous_insect.1
+a dog bred for hunting|nature|3|hunting_dog.1
+a type of horse or pony|nature|4|horse.1
+a type of bacteria|science|3|bacteria.1 eubacteria.1
+a virus|science|3|virus.1
+a mollusc|nature|4|mollusk.1
+a bird of prey|nature|5|bird_of_prey.1
+a seabird|nature|4|seabird.1
+a crustacean|nature|4|crustacean.1
+a lizard|nature|4|lizard.1 saurian.1
+a beetle|nature|3|beetle.1
+a shark|nature|5|shark.1
+a shark, ray or skate|nature|4|cartilaginous_fish.1
+a duck, goose or swan|nature|4|waterfowl.1
+a member of the cat family|nature|4|feline.1
+a sea mammal|nature|4|aquatic_mammal.1 cetacean.1 pinniped_mammal.1 sea_cow.1
+a dinosaur|nature|5|dinosaur.1
+a frog or toad|nature|4|frog.1 toad.1
+an ant, bee or wasp|nature|4|hymenopterous_insect.1
+an insect larva or grub|nature|2|larva.1 caterpillar.1
+a finch or bunting|nature|3|finch.1
+a fly, midge or mosquito|nature|3|dipterous_insect.1
+a baby animal|nature|5|young.1 young_mammal.1 young_bird.1 -child.1
+a working dog or guard dog|nature|4|working_dog.1 watchdog.1
+a duck|nature|4|duck.1
+a member of the weasel family|nature|3|musteline_mammal.1
+a spider, scorpion, tick or mite|nature|4|arachnid.1
+a bat|nature|3|bat.1
+a type of cattle or wild ox|nature|3|bovine.1
+a worm|nature|4|worm.1 annelid.1
+a terrier|nature|4|terrier.1
+a marsupial|nature|4|marsupial.1 metatherian.1
+a salamander or newt|nature|3|salamander.1 newt.1
+a clam, mussel or other bivalve|nature|3|bivalve.1
+a hawk, eagle or falcon|nature|4|hawk.1 eagle.1 falcon.1
+a snail or slug|nature|3|gastropod.1 snail.1 slug.7
+an antelope|nature|4|antelope.1
+a whale, dolphin or porpoise|nature|4|cetacean.1
+a turtle or tortoise|nature|4|chelonian.1 turtle.2
+a warbler or flycatcher|nature|2|warbler.2 flycatcher.1 flycatcher.2
+a hound|nature|4|hound.1
+a spaniel, retriever, setter or pointer|nature|3|sporting_dog.1 spaniel.1
+a flatfish|nature|3|flatfish.2 flounder.2 sole.3
+a jellyfish, coral or sea anemone|nature|3|coelenterate.1
+an ape or early human|nature|3|hominid.1 ape.1
+a rabbit or hare|nature|3|lagomorph.1 rabbit.1
+a pigeon or dove|nature|3|columbiform_bird.1
+a thrush or related songbird|nature|2|thrush.3
+a squirrel or chipmunk|nature|3|squirrel.1 chipmunk.1
+a deer|nature|4|deer.1
+a seal or sea lion|nature|3|pinniped_mammal.1
+a parasite (animal or plant)|nature|3|parasite.1
+a word for a group of animals|words|5|animal_group.1
+a male or female animal name|nature|4|male.1 female.1 -male.2 -female.2 cattle.1 hen.1 -person.1
+a mouse, rat, vole or gerbil|nature|3|rat.1 mouse.1 vole.1 gerbil.1 hamster.1
+a pig, cow, sheep or goat breed or type|nature|3|swine.1 sheep.1 goat.1 cattle.1
+a true bug, aphid or cicada|nature|2|homopterous_insect.1 hemipterous_insect.1 bug.1
+a grasshopper, cricket, mantis or cockroach|nature|2|orthopterous_insect.1 dictyopterous_insect.1 phasmid.1
+a crab, lobster, shrimp or prawn|nature|4|decapod_crustacean.1
+a kingfisher, hornbill, swift or hummingbird|nature|2|coraciiform_bird.1 apodiform_bird.1
+a woodpecker, toucan or relative|nature|2|piciform_bird.1
+a tropical or crested bird|nature|2|cuculiform_bird.1 parrot.1 trogon.1 coraciiform_bird.1 piciform_bird.1
+a crow, jay or magpie|nature|3|corvine_bird.1 crow.1 jay.1 magpie.1
+a microbe|science|3|microorganism.1
+## plants
+a plant|nature|5|vascular_plant.1 bryophyte.1
+a tree|nature|5|tree.1
+a shrub or bush|nature|3|shrub.1
+a flower|nature|5|flower.1
+a fungus|nature|3|fungus.1
+a mushroom or toadstool|nature|4|agaric.2 bolete.1 mushroom.1 mushroom.2 toadstool.1 basidiomycete.1
+a climbing plant or vine|nature|3|vine.1 climber.1
+a grass, reed or cereal plant|nature|3|gramineous_plant.1
+a plant that grows from a bulb|nature|3|bulbous_plant.1
+a fern|nature|2|fern.1
+a conifer|nature|4|conifer.1
+a fruit tree|nature|4|fruit_tree.1
+a wild flower|nature|4|wildflower.1 wilding.1
+an orchid|nature|3|orchid.1
+a plant that lives in water|nature|3|aquatic_plant.1 marsh_plant.1
+a seed|nature|4|seed.1 edible_seed.1
+a weed|nature|4|weed.1
+a palm tree|nature|3|palm.3
+an oak tree|nature|3|oak.2
+a pine, fir or spruce|nature|3|pine.1 fir.2 spruce.2 larch.2
+a cactus or succulent|nature|3|cactus.1 succulent.1
+a poisonous plant|nature|4|poisonous_plant.1 baneberry.2 nightshade.1
+a tree that grows nuts|nature|4|nut_tree.1
+a willow, birch, poplar or alder|nature|2|willow.1 birch.2 poplar.2 alder.2
+a maple, elm, ash or beech|nature|2|maple.2 elm.1 ash.2 beech.1
+a eucalyptus or gum tree|nature|2|gum_tree.1 eucalyptus.2
+a bramble, berry bush or rose|nature|3|bramble_bush.1 bramble.1 rose.1 berry.2 currant.2
+an iris or crocus|nature|1|iridaceous_plant.1
+a lily or tulip|nature|3|liliaceous_plant.1 lily.1 tulip.1
+an onion, garlic or relative|nature|2|alliaceous_plant.1
+a daisy, aster, sunflower or thistle|nature|2|aster.1 sunflower.1 daisy.1 thistle.1 composite.2 chrysanthemum.2 goldenrod.1
+a member of the cabbage family|nature|2|crucifer.1 cress.1
+a part of a plant|nature|5|plant_part.1 -edible_fruit.1 -fruit.1 -tuber.1 -wood.1
+a type of leaf|nature|2|leaf.1
+a type of wood|everyday|4|wood.1 lumber.1
+a cypress, cedar or juniper|nature|2|cypress.1 cedar.2 juniper.1 cedar.3
+a moss, lichen or fern ally|nature|1|moss.1 bryophyte.1 lichen.2 lichen.1 fern_ally.1 liverwort.1
+a seaweed or alga|nature|2|alga.1 seaweed.1
+a pepper, tomato, potato or nightshade plant|nature|2|solanaceous_plant.1 solanaceous_vegetable.1 nightshade.1
+## people
+a job|people|5|worker.1 health_professional.1 scientist.1 entertainer.1 educator.1 lawman.1 artist.1 professional.1 -slave.1
+a type of leader|people|4|leader.1
+a type of entertainer|people|5|entertainer.1 performer.1
+a type of traveller|people|4|traveler.1
+a relative or family member|people|5|relative.1 kinswoman.1 kinsman.1
+someone in the armed forces|people|4|serviceman.1 military_officer.1 enlisted_person.1 soldier.1
+a professional person|people|4|professional.1
+a type of sportsperson|sport|5|athlete.1 player.1
+a type of scientist|people|5|scientist.1
+a public official|people|3|official.1
+a type of criminal|people|4|criminal.1 thief.1
+someone who works in health care|people|5|health_professional.1 medical_practitioner.1
+a religious leader or title|culture|4|spiritual_leader.1 religious.1 clergyman.1
+a manual worker or labourer|people|4|laborer.1 workman.1
+a noble or royal title|people|4|aristocrat.1 ruler.1
+a type of artist|people|4|artist.1 painter.1
+a type of writer|people|4|writer.1
+a shopkeeper or trader|people|4|merchant.1 trader.1
+a type of soldier|people|4|soldier.1 enlisted_person.1
+a type of doctor|body|5|doctor.1 medical_practitioner.1 surgeon.1
+a skilled craftsperson|people|4|craftsman.3 craftsman.1 maker.1
+a title for a ruler or head of state|people|4|ruler.1 head_of_state.1 sovereign.1
+someone who enforces the law|people|4|lawman.1 policeman.1
+someone who teaches|people|4|educator.1 teacher.1
+a mythical or imaginary creature|culture|5|imaginary_being.1 mythical_being.1
+a monster from myth or legend|culture|5|monster.1 mythical_monster.1
+a type of biologist|science|3|biologist.1
+a type of student|people|4|student.1 enrollee.1
+a role in baseball|sport|3|ballplayer.1
+a role in American football|sport|3|football_player.1
+a type of actor or performer|film|3|actor.1 performer.1 -musician.1 -dancer.1
+a ghost, spirit or supernatural being|culture|4|spirit.4 spiritual_being.1 -deity.1
+a thief, cheat or trickster|people|4|thief.1 deceiver.1
+a type of servant|people|4|servant.1 domestic.1 attendant.1
+someone who works on a ship|people|3|sailor.1 ship's_officer.1 mariner.1
+a type of engineer or technician|people|4|engineer.1 technician.1
+a type of farmer or farm worker|people|3|farmer.1 farmhand.1
+a word for a friend or partner|people|5|friend.1 lover.1 spouse.1 companion.1 -mistress.1
+a type of lawyer or legal expert|people|3|lawyer.1 jurist.1 adjudicator.1
+someone who works in a theatre|people|4|actor.1 performer.1 stagehand.1 director.3 playwright.1 -athlete.1 -dancer.1
+a word for a young person|people|4|juvenile.1 child.1 male_child.1 girl.1 baby.1
+a word for a fool|words|4|fool.1 simpleton.1 stupid.1
+## activities
+a sport|sport|5|sport.1 athletic_game.1 water_sport.1
+a game|games|5|game.1 parlor_game.1 board_game.1 card_game.1
+a hobby or pastime|everyday|5|diversion.1
+a children's game|games|4|child's_game.1 parlor_game.1
+a ball game|sport|5|athletic_game.1 ball_game.2 court_game.1 field_game.1
+a medical procedure|body|3|medical_procedure.1 operation.6 medical_care.1
+an operation or surgery|body|3|operation.6 ablation.1 surgery.1
+a crime|everyday|5|crime.1 offense.3 felony.1 misdemeanor.1
+a ceremony or ritual|culture|4|ceremony.3 religious_ceremony.1 ceremony.1 rite.1
+a type of therapy|body|4|therapy.1
+a physical exercise|sport|5|exercise.1 gymnastic_exercise.1
+a journey or trip|everyday|4|journey.1 travel.1
+a card game|games|5|card_game.1 card_game.2
+a trade that people learn|people|3|trade.2 craft.1 handicraft.1
+a field of work or profession|people|4|occupation.1 profession.2
+a casino or betting game|games|3|gambling.1 gambling_game.1 lottery.1 card_game.1 -solitaire.1
+a punishment|everyday|3|punishment.1
+a racket or court sport shot|sport|2|tennis_stroke.1 stroke.1 -stroke.4
+a type of theft or fraud|everyday|3|larceny.1 fraud.1 felony.1 -killing.2 -homicide.1
+a gesture or body signal|everyday|5|gesture.2 facial_expression.1
+a facial expression|everyday|4|facial_expression.1 facial_expression.2 expression.1 countenance.1
+a way of cooking food|food|5|cooking.1 >cook.3 >cook.2
+a throw, pitch or kick|sport|3|throw.1 throw.2 pitch.2 kick.1 pass.4
+a form of protest|everyday|2|protest.2 resistance.11 direct_action.1
+a type of gymnastics move or stunt|sport|3|gymnastic_exercise.1 stunt.1 acrobatic_stunt.1 feat.1 acrobatics.1 tumble.2
+## body
+a part of the body|body|5|body_part.1
+an organ in the body|body|5|organ.1 internal_organ.1
+a bone|body|5|bone.1
+a muscle|body|4|muscle.1 skeletal_muscle.1
+a blood vessel|body|3|blood_vessel.1
+a vein|body|2|vein.1
+an artery|body|3|artery.1
+a hormone|body|3|hormone.1
+a gland|body|3|gland.1 endocrine_gland.1 exocrine_gland.1
+a hairstyle|everyday|5|hairdo.1 haircut.1
+a nerve|body|3|nerve.1 plexus.1 cranial_nerve.1 spinal_nerve.1
+a joint in the body|body|4|joint.1
+a type of cell|science|3|cell.2
+a type of blood cell|body|2|blood_cell.1 leukocyte.1
+a part of the body you can see from outside|body|5|external_body_part.1
+a part of the head or face|body|5|~head.1 ~face.1 ~eye.1 ~ear.1 ~nose.1 ~mouth.1 ~human_face.1 ~human_head.1 ~external_ear.1 ~skull.1 facial_hair.1
+a part of an arm or hand|body|5|~arm.1 ~hand.1 ~finger.1 ~wrist.1 finger.1 ~forearm.1 ~thumb.1 ~limb.1 ~shoulder.1 ~forelimb.1
+a part of a leg or foot|body|5|~leg.1 ~foot.1 ~human_foot.1 ~human_leg.1 ~thigh.1 ~calf.2 ~toe.1 ~ankle.1 ~limb.1 ~hindlimb.1 ~knee.1 toe.1
+a part of the brain|body|3|~brain.1 ~forebrain.1 ~midbrain.1 ~hindbrain.1 ~cerebrum.1 ~cerebral_cortex.1 ~diencephalon.1 ~telencephalon.1 ~limbic_system.1
+a fluid or substance made by the body|body|4|liquid_body_substance.1 body_substance.1 secretion.2 -hormone.1 -blood_group.1
+a body tissue|body|2|animal_tissue.1 connective_tissue.1 -muscle.1 -bone.1
+a tooth or part of a tooth|body|3|tooth.1 ~tooth.1 dentition.1
+a beard, moustache or type of hair|body|4|facial_hair.1 beard.1 hair.1 mustache.1
+## substances
+a material|everyday|4|material.1
+a chemical compound|science|3|compound.2
+a mineral|nature|3|mineral.1
+an alloy|science|3|alloy.1 steel.1
+a protein|science|2|protein.1
+an acid|science|4|acid.1 amino_acid.1
+a dye, pigment or ink|science|3|coloring_material.1 pigment.1 dye.1 ink.1
+a type of paper|everyday|3|paper.1
+an oil|everyday|4|oil.1 oil.3
+a gas|science|5|gas.2 gas.3
+a type of rock|nature|4|rock.2 rock.1 igneous_rock.1 sedimentary_rock.1
+an enzyme|science|2|enzyme.1
+a sugar or carbohydrate|science|3|carbohydrate.1 sugar.2
+a type of soil|nature|3|soil.2 earth.2
+a fuel|science|5|fuel.1
+a plastic or polymer|science|3|polymer.1 plastic.1 synthetic_resin.1
+a type of waste or rubbish|everyday|3|waste.1 rubbish.1
+a poison or toxin|science|4|poison.1 toxin.1 toxic_industrial_waste.1 pesticide.1
+a vitamin|body|5|vitamin.1
+an amino acid|science|3|amino_acid.1
+a liquid|everyday|5|liquid.1 liquid.3 beverage.1 -solid.1
+something that comes from an animal|everyday|4|animal_product.1 animal_material.1 dairy_product.1
+something that comes from a plant|everyday|4|plant_product.1 plant_material.1
+a resin, gum or wax|science|1|resin.1 gum.3 wax.1
+a type of glue, cement or plaster|everyday|3|adhesive_material.1 cement.2 cement.1 plaster.1 mortar.2
+something that can kill weeds or pests|science|2|pesticide.1 insecticide.1 herbicide.1 fungicide.1 poison.1
+something that burns easily|science|3|fuel.1 explosive.1 -explosive.1 hydrocarbon.1 oil.1
+a medicine|body|4|medicine.2
+an antibiotic|body|2|antibiotic.1 antibacterial.1
+a type of painkiller or sedative|body|3|analgesic.1 sedative.1 anesthetic.1 -opiate.1
+a fertiliser, feed or farm supply|everyday|1|fertilizer.1 feed.1 pesticide.1 fodder.1
+## words and media
+a type of document|everyday|4|document.1
+a legal document|everyday|3|legal_document.1
+a type of publication or book|books|4|publication.1 book.1 book.2
+a type of book|books|4|book.1 reference_book.1 book.2
+an award or honour|culture|3|award.2
+an academic degree|culture|3|academic_degree.1
+a type of software or computer program|science|4|software.1 program.7
+a type of poem|books|3|poem.1 stanza.1 poetry.1
+a type of letter or mail|everyday|4|letter.1 mail.1 mail.2
+a type of show or performance|film|4|show.3 performance.2 dramatic_composition.1 presentation.2
+a type of film or movie|film|4|movie.1 program.2 film_genre.1 broadcast.2
+a punctuation mark or symbol|words|5|punctuation.2 mark.10 diacritical_mark.1
+a writing system or alphabet|words|3|script.3 alphabet.1 orthography.1
+a programming language|science|3|programming_language.1 artificial_language.1
+a figure of speech|words|2|rhetorical_device.1 trope.1
+a type of contract or agreement|everyday|3|agreement.1 contract.1 written_agreement.1
+a type of joke or witty remark|words|3|wit.1 joke.1
+a word for a lie or trick|words|4|falsehood.1 deception.2 misrepresentation.1
+a word for nonsense|words|4|nonsense.1 drivel.1
+a holy book or sacred text|culture|3|sacred_text.1 ~bible.1
+a type of story|books|4|fiction.1 story.2 narrative.1
+a word of greeting or farewell|words|4|greeting.1 farewell.1
+a road sign or type of sign|everyday|3|sign.2 visual_signal.1 traffic_light.1
+a type of list or record|everyday|3|list.1 record.1 written_record.1
+## events, weather, feelings
+a sound or noise|everyday|5|sound.4 noise.1 sound.1
+a sound an animal makes|nature|5|cry.5 >utter.4 >make_noise.1 animal_communication.1
+a contest or competition|sport|4|contest.1
+a type of race|sport|4|race.2
+a party or social event|everyday|5|social_event.1 party.4 party.3
+an accident or disaster|everyday|4|misfortune.1 mishap.2 calamity.1 disaster.1
+an emotion|everyday|5|emotion.1
+a word for being sad|words|4|sadness.1 sorrow.1
+a word for being happy|words|4|happiness.2 pleasure.1 joy.1
+a word for being afraid or worried|words|4|fear.1 anxiety.1 anxiety.2
+a word for being angry|words|4|anger.1 hate.1
+a word for love or liking|words|4|liking.1 love.1 affection.1
+a type of weather|nature|5|weather.1 atmospheric_phenomenon.1
+a type of wind|nature|4|wind.1
+a storm or violent weather event|nature|4|storm.1 windstorm.1 atmospheric_phenomenon.1 -cloud.1 -wind.1 precipitation.3
+a type of cloud|nature|4|cloud.2 cloud.1 -nebula.3 -smoke.1 -smoke.2
+a form of energy|science|3|energy.1
+a type of radiation or light|science|3|radiation.1 light.1
+a natural disaster or geological event|nature|4|geological_phenomenon.1 disaster.1 flood.1 storm.1 windstorm.1
+## places and land
+a natural landform|nature|5|geological_formation.1
+a body of water|nature|5|body_of_water.1
+a hill, mountain or raised landform|nature|4|natural_elevation.1
+a valley, crater or hollow|nature|3|natural_depression.1
+something found in space|science|5|celestial_body.1 +inst:planet.1 galaxy.3 star.1 star.3 nebula.3 extraterrestrial_object.1
+a subatomic particle|science|3|elementary_particle.1 particle.2
+a type of land or terrain|nature|4|land.4 land.2 tract.1 -yard.2
+a type of town, district or settlement|places|4|urban_area.1 city_district.1 administrative_district.1 municipality.1 village.2 settlement.6
+a type of vegetation|nature|3|vegetation.1 forest.1 brush.3 grove.2
+## money
+a type of coin|everyday|4|coin.1 coinage.1
+a unit of currency|places|5|monetary_unit.1 currency.1
+a type of tax or duty|everyday|3|tax.1 levy.1
+a type of payment|everyday|4|payment.1 fee.1
+a type of insurance or guarantee|everyday|3|insurance.1 security.2
+a type of present or gift|everyday|3|gift.1 contribution.2
+a word for money|words|4|money.1 money.2 money.3 cash.1 boodle.1 wealth.2
+a type of charge, fee or cost|everyday|3|charge.3 fixed_charge.1 cost.1
+## quantities, shapes
+a unit of measurement|science|5|unit_of_measurement.1 -monetary_unit.1
+a unit of length or distance|science|5|linear_unit.1
+a unit of volume or capacity|science|4|volume_unit.1 dry_unit.1 liquid_unit.1
+a unit of weight or mass|science|4|mass_unit.1 weight_unit.2 avoirdupois_unit.1 metric_weight_unit.1
+a unit of time|science|5|time_unit.1 +inst:calendar_month.1
+a unit used in electricity or physics|science|2|electromagnetic_unit.1 work_unit.1 force_unit.1 pressure_unit.1 power_unit.1 cgs_unit.1
+a unit of computer memory|science|3|computer_memory_unit.1
+a word for a small amount|words|5|small_indefinite_quantity.1
+a word for a large amount|words|4|large_indefinite_quantity.1 large_integer.1
+a shape|science|5|shape.2 figure.6 solid_figure.1 -amorphous_shape.1 -sculpture.1 -natural_depression.1
+a flat shape|science|4|plane_figure.1
+a three-dimensional shape|science|4|solid_figure.1 polyhedron.1 round_shape.1 -ring.1 -sculpture.1
+a type of line, curve or angle|science|3|line.4 curve.1 angle.1
+a colour|everyday|5|color.1 chromatic_color.1 achromatic_color.1
+a shade of red, pink or orange|everyday|4|red.1 pink.1 orange.2 reddish_brown.1
+a shade of blue, green or purple|everyday|4|blue.1 green.1 purple.1
+a shade of brown, yellow, grey or white|everyday|3|brown.1 yellow.1 gray.1 white.2 black.1
+a unit or period of time|everyday|4|time_period.1 time_unit.1 -calendar_day.1
+a stage of life|everyday|4|time_of_life.1 phase.1
+a time of day|everyday|4|clock_time.1 hour.2 time_of_day.1 day.4 day.2
+## health
+a disease or illness|body|5|disease.1 illness.1
+a symptom|body|5|symptom.1
+a type of pain or ache|body|5|pain.1 ache.1
+an injury|body|5|injury.1
+a skin condition|body|4|skin_disease.1 skin_disorder.1 blemish.1
+an infectious disease|body|5|communicable_disease.1 infectious_disease.1
+a mental health condition|body|3|mental_disorder.1 anxiety_disorder.1 mental_illness.1
+a disease that affects plants|nature|1|plant_disease.1
+a disease that affects animals|nature|3|animal_disease.1
+a problem with the eyes or sight|body|4|visual_impairment.1 eye_disease.1
+an inflammation ending in "itis"|body|3|re:itis$ inflammation.1 inflammatory_disease.1
+a type of cancer or tumour|body|3|tumor.1 malignancy.1 cancer.1
+a lung or breathing disease|body|3|respiratory_disease.1 respiratory_disorder.1 lung_disease.1
+a disease of the heart or blood|body|3|cardiovascular_disease.1 heart_disease.1 blood_disease.1
+a condition people can be born with|body|3|birth_defect.1 genetic_disease.1
+a brain or nerve disorder|body|3|nervous_disorder.1 brain_disorder.1
+a phobia|body|5|phobia.1 simple_phobia.1
+a medical test or scan|body|4|diagnostic_procedure.1 diagnostic_test.1 examination.1 assay.4
+a type of sleep, trance or unconscious state|body|2|unconsciousness.1 sleep.1 sleep.2 physiological_state.1
+## knowledge and character
+a field of science|science|5|science.1
+a subject you can study|science|5|discipline.1 -science.1 +self:chemistry.1 +self:physics.1 +self:biology.1
+a branch of medicine|body|4|medical_science.1 medicine.1
+a branch of mathematics|science|3|mathematics.1 pure_mathematics.1
+a branch of physics|science|3|physics.1
+a branch of biology|science|3|biology.1
+a study of the earth, sky or sea|science|3|earth_science.1 astronomy.1 geology.1 geography.1
+a social science|science|3|social_science.1 economics.1 political_science.1 anthropology.1
+a personality trait|everyday|5|trait.1
+a good quality in a person|everyday|5|virtue.4 righteousness.1 trait.1 -immorality.1 -unrighteousness.1 -evil.1 -vice.1 -dishonesty.1 -weakness.3 -unnaturalness.1 -stupidity.1 -nervousness.1 -coldness.1 -pride.4 -selfishness.1 -impoliteness.1 -intractability.1
+a skill or talent|everyday|4|skill.1 ability.2 -inability.1 -faculty.1
+a political idea or belief|culture|3|political_orientation.1 political_theory.1
+a theory or scientific idea|science|2|theory.1 scientific_theory.1
+a law or principle of science|science|2|law.3 law.4 principle.4
+a philosophy or belief system|culture|2|philosophical_doctrine.1 philosophy.2 theological_doctrine.1
+an imaginary place|culture|4|imaginary_place.1 +inst:imaginary_place.1
+a type of plan or strategy|everyday|2|plan.1 plan_of_action.1
+a sense, feeling or sensation|body|4|sensation.1 modality.3 perception.3 somatosense.1
+a taste, smell or flavour|food|4|taste_property.1 taste.1 smell.1 smell.2 olfactory_property.1
+## groups
+a type of group or gathering of people|people|4|gathering.1 assembly.4
+a military unit|history|3|military_unit.1 army_unit.1
+a type of team or crew|people|3|team.1 crew.1 crew.2
+a type of company or firm|brands|3|company.1 firm.1 business.1
+a type of bank or money business|brands|2|financial_institution.1 nondepository_financial_institution.1
+a type of court or parliament|culture|3|court.1 legislature.1 court.3
+a type of government|culture|4|political_system.1 polity.2 government.1 autocracy.1
+an artistic or cultural movement|culture|3|artistic_movement.1 movement.4
+a type of club or society|people|3|club.2 association.1
+a religious group or denomination|culture|3|sect.1 denomination.1 Protestant_denomination.1 religion.2

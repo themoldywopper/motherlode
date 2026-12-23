@@ -1,0 +1,242 @@
+# title;year;language;director;main cast   (hand-written: hits newer than the 2017 text dump)
+Padmaavat;2018;Hindi;Sanjay Leela Bhansali;Deepika Padukone,Ranveer Singh,Shahid Kapoor,Aditi Rao Hydari
+Sanju;2018;Hindi;Rajkumar Hirani;Ranbir Kapoor,Paresh Rawal,Vicky Kaushal,Anushka Sharma,Sonam Kapoor,Dia Mirza
+Raazi;2018;Hindi;Meghna Gulzar;Alia Bhatt,Vicky Kaushal
+Stree;2018;Hindi;Amar Kaushik;Rajkummar Rao,Shraddha Kapoor,Pankaj Tripathi,Aparshakti Khurana
+Andhadhun;2018;Hindi;Sriram Raghavan;Ayushmann Khurrana,Tabu,Radhika Apte
+Badhaai Ho;2018;Hindi;Amit Sharma;Ayushmann Khurrana,Sanya Malhotra,Neena Gupta,Gajraj Rao
+Simmba;2018;Hindi;Rohit Shetty;Ranveer Singh,Sara Ali Khan,Sonu Sood
+Zero;2018;Hindi;Aanand L. Rai;Shah Rukh Khan,Anushka Sharma,Katrina Kaif
+Thugs of Hindostan;2018;Hindi;Vijay Krishna Acharya;Aamir Khan,Amitabh Bachchan,Katrina Kaif,Fatima Sana Shaikh
+Baaghi 2;2018;Hindi;Ahmed Khan;Tiger Shroff,Disha Patani,Manoj Bajpayee
+Race 3;2018;Hindi;Remo D'Souza;Salman Khan,Anil Kapoor,Jacqueline Fernandez,Bobby Deol
+Sonu Ke Titu Ki Sweety;2018;Hindi;Luv Ranjan;Kartik Aaryan,Nushrat Bharucha,Sunny Singh
+Pad Man;2018;Hindi;R. Balki;Akshay Kumar,Sonam Kapoor,Radhika Apte
+Gold;2018;Hindi;Reema Kagti;Akshay Kumar,Mouni Roy,Kunal Kapoor
+Kedarnath;2018;Hindi;Abhishek Kapoor;Sushant Singh Rajput,Sara Ali Khan
+Veere Di Wedding;2018;Hindi;Shashanka Ghosh;Kareena Kapoor,Sonam Kapoor,Swara Bhaskar
+Sui Dhaaga;2018;Hindi;Sharat Katariya;Varun Dhawan,Anushka Sharma
+Dhadak;2018;Hindi;Shashank Khaitan;Janhvi Kapoor,Ishaan Khatter
+Hichki;2018;Hindi;Siddharth P. Malhotra;Rani Mukerji
+Tumbbad;2018;Hindi;Rahi Anil Barve;Sohum Shah
+102 Not Out;2018;Hindi;Umesh Shukla;Amitabh Bachchan,Rishi Kapoor
+Raid;2018;Hindi;Raj Kumar Gupta;Ajay Devgn,Ileana D'Cruz,Saurabh Shukla
+October;2018;Hindi;Shoojit Sircar;Varun Dhawan,Banita Sandhu
+Uri: The Surgical Strike;2019;Hindi;Aditya Dhar;Vicky Kaushal,Yami Gautam,Paresh Rawal
+Gully Boy;2019;Hindi;Zoya Akhtar;Ranveer Singh,Alia Bhatt,Siddhant Chaturvedi,Kalki Koechlin
+Kabir Singh;2019;Hindi;Sandeep Reddy Vanga;Shahid Kapoor,Kiara Advani
+War;2019;Hindi;Siddharth Anand;Hrithik Roshan,Tiger Shroff,Vaani Kapoor
+Mission Mangal;2019;Hindi;Jagan Shakti;Akshay Kumar,Vidya Balan,Taapsee Pannu,Sonakshi Sinha,Kirti Kulhari,Nithya Menen
+Kesari;2019;Hindi;Anurag Singh;Akshay Kumar,Parineeti Chopra
+Good Newwz;2019;Hindi;Raj Mehta;Akshay Kumar,Kareena Kapoor,Diljit Dosanjh,Kiara Advani
+Housefull 4;2019;Hindi;Farhad Samji;Akshay Kumar,Riteish Deshmukh,Bobby Deol,Kriti Sanon,Pooja Hegde
+Bharat;2019;Hindi;Ali Abbas Zafar;Salman Khan,Katrina Kaif,Disha Patani,Tabu
+Dabangg 3;2019;Hindi;Prabhu Deva;Salman Khan,Sonakshi Sinha,Sudeep
+Chhichhore;2019;Hindi;Nitesh Tiwari;Sushant Singh Rajput,Shraddha Kapoor,Varun Sharma
+Super 30;2019;Hindi;Vikas Bahl;Hrithik Roshan,Mrunal Thakur
+Article 15;2019;Hindi;Anubhav Sinha;Ayushmann Khurrana
+Dream Girl;2019;Hindi;Raaj Shaandilyaa;Ayushmann Khurrana,Nushrat Bharucha
+Bala;2019;Hindi;Amar Kaushik;Ayushmann Khurrana,Bhumi Pednekar,Yami Gautam
+Total Dhamaal;2019;Hindi;Indra Kumar;Ajay Devgn,Anil Kapoor,Madhuri Dixit,Riteish Deshmukh,Arshad Warsi
+De De Pyaar De;2019;Hindi;Akiv Ali;Ajay Devgn,Tabu,Rakul Preet Singh
+Manikarnika: The Queen of Jhansi;2019;Hindi;Kangana Ranaut;Kangana Ranaut
+Badla;2019;Hindi;Sujoy Ghosh;Amitabh Bachchan,Taapsee Pannu
+Saaho;2019;Telugu;Sujeeth;Prabhas,Shraddha Kapoor
+Kalank;2019;Hindi;Abhishek Varman;Varun Dhawan,Alia Bhatt,Madhuri Dixit,Sanjay Dutt,Sonakshi Sinha,Aditya Roy Kapur
+Luka Chuppi;2019;Hindi;Laxman Utekar;Kartik Aaryan,Kriti Sanon
+Panipat;2019;Hindi;Ashutosh Gowariker;Arjun Kapoor,Sanjay Dutt,Kriti Sanon
+The Sky Is Pink;2019;Hindi;Shonali Bose;Priyanka Chopra,Farhan Akhtar,Zaira Wasim
+Student of the Year 2;2019;Hindi;Punit Malhotra;Tiger Shroff,Tara Sutaria,Ananya Panday
+Mardaani 2;2019;Hindi;Gopi Puthran;Rani Mukerji
+Tanhaji;2020;Hindi;Om Raut;Ajay Devgn,Saif Ali Khan,Kajol
+Chhapaak;2020;Hindi;Meghna Gulzar;Deepika Padukone,Vikrant Massey
+Street Dancer 3D;2020;Hindi;Remo D'Souza;Varun Dhawan,Shraddha Kapoor,Nora Fatehi
+Love Aaj Kal;2020;Hindi;Imtiaz Ali;Kartik Aaryan,Sara Ali Khan
+Shubh Mangal Zyada Saavdhan;2020;Hindi;Hitesh Kewalya;Ayushmann Khurrana,Jitendra Kumar
+Thappad;2020;Hindi;Anubhav Sinha;Taapsee Pannu
+Baaghi 3;2020;Hindi;Ahmed Khan;Tiger Shroff,Shraddha Kapoor,Riteish Deshmukh
+Angrezi Medium;2020;Hindi;Homi Adajania;Irrfan Khan,Kareena Kapoor,Radhika Madan
+Dil Bechara;2020;Hindi;Mukesh Chhabra;Sushant Singh Rajput,Sanjana Sanghi
+Gulabo Sitabo;2020;Hindi;Shoojit Sircar;Amitabh Bachchan,Ayushmann Khurrana
+Gunjan Saxena: The Kargil Girl;2020;Hindi;Sharan Sharma;Janhvi Kapoor,Pankaj Tripathi
+Shakuntala Devi;2020;Hindi;Anu Menon;Vidya Balan,Sanya Malhotra
+Ludo;2020;Hindi;Anurag Basu;Abhishek Bachchan,Rajkummar Rao,Aditya Roy Kapur,Pankaj Tripathi
+Laxmii;2020;Hindi;Raghava Lawrence;Akshay Kumar,Kiara Advani
+Coolie No. 1;2020;Hindi;David Dhawan;Varun Dhawan,Sara Ali Khan
+Shershaah;2021;Hindi;Vishnuvardhan;Sidharth Malhotra,Kiara Advani
+Sooryavanshi;2021;Hindi;Rohit Shetty;Akshay Kumar,Katrina Kaif,Ajay Devgn,Ranveer Singh
+83;2021;Hindi;Kabir Khan;Ranveer Singh,Deepika Padukone,Pankaj Tripathi
+Mimi;2021;Hindi;Laxman Utekar;Kriti Sanon,Pankaj Tripathi
+Sardar Udham;2021;Hindi;Shoojit Sircar;Vicky Kaushal
+Atrangi Re;2021;Hindi;Aanand L. Rai;Akshay Kumar,Dhanush,Sara Ali Khan
+Antim: The Final Truth;2021;Hindi;Mahesh Manjrekar;Salman Khan,Aayush Sharma
+Bell Bottom;2021;Hindi;Ranjit M Tewari;Akshay Kumar,Vaani Kapoor,Lara Dutta
+Haseen Dillruba;2021;Hindi;Vinil Mathew;Taapsee Pannu,Vikrant Massey
+Radhe;2021;Hindi;Prabhu Deva;Salman Khan,Disha Patani,Randeep Hooda
+Toofaan;2021;Hindi;Rakeysh Omprakash Mehra;Farhan Akhtar,Mrunal Thakur
+Dhamaka;2021;Hindi;Ram Madhvani;Kartik Aaryan
+Chandigarh Kare Aashiqui;2021;Hindi;Abhishek Kapoor;Ayushmann Khurrana,Vaani Kapoor
+Bhuj: The Pride of India;2021;Hindi;Abhishek Dudhaiya;Ajay Devgn,Sanjay Dutt,Sonakshi Sinha
+Gangubai Kathiawadi;2022;Hindi;Sanjay Leela Bhansali;Alia Bhatt,Ajay Devgn,Shantanu Maheshwari
+The Kashmir Files;2022;Hindi;Vivek Agnihotri;Anupam Kher,Mithun Chakraborty,Pallavi Joshi
+Bhool Bhulaiyaa 2;2022;Hindi;Anees Bazmee;Kartik Aaryan,Kiara Advani,Tabu
+Brahmāstra: Part One – Shiva;2022;Hindi;Ayan Mukerji;Ranbir Kapoor,Alia Bhatt,Amitabh Bachchan,Mouni Roy,Nagarjuna
+Drishyam 2;2022;Hindi;Abhishek Pathak;Ajay Devgn,Tabu,Akshaye Khanna,Shriya Saran
+Laal Singh Chaddha;2022;Hindi;Advait Chandan;Aamir Khan,Kareena Kapoor,Naga Chaitanya
+Samrat Prithviraj;2022;Hindi;Chandraprakash Dwivedi;Akshay Kumar,Manushi Chhillar,Sanjay Dutt
+Raksha Bandhan;2022;Hindi;Aanand L. Rai;Akshay Kumar,Bhumi Pednekar
+Bachchhan Paandey;2022;Hindi;Farhad Samji;Akshay Kumar,Kriti Sanon,Jacqueline Fernandez,Arshad Warsi
+Ram Setu;2022;Hindi;Abhishek Sharma;Akshay Kumar,Jacqueline Fernandez,Nushrat Bharucha
+Darlings;2022;Hindi;Jasmeet K Reen;Alia Bhatt,Shefali Shah,Vijay Varma
+Jugjugg Jeeyo;2022;Hindi;Raj Mehta;Varun Dhawan,Kiara Advani,Anil Kapoor,Neetu Singh
+Shamshera;2022;Hindi;Karan Malhotra;Ranbir Kapoor,Sanjay Dutt,Vaani Kapoor
+Bhediya;2022;Hindi;Amar Kaushik;Varun Dhawan,Kriti Sanon
+Vikram Vedha;2022;Hindi;Pushkar–Gayathri;Hrithik Roshan,Saif Ali Khan,Radhika Apte
+Uunchai;2022;Hindi;Sooraj Barjatya;Amitabh Bachchan,Anupam Kher,Boman Irani,Parineeti Chopra
+An Action Hero;2022;Hindi;Anirudh Iyer;Ayushmann Khurrana,Jaideep Ahlawat
+Runway 34;2022;Hindi;Ajay Devgn;Ajay Devgn,Amitabh Bachchan,Rakul Preet Singh
+Cirkus;2022;Hindi;Rohit Shetty;Ranveer Singh,Pooja Hegde,Jacqueline Fernandez
+Badhaai Do;2022;Hindi;Harshavardhan Kulkarni;Rajkummar Rao,Bhumi Pednekar
+Pathaan;2023;Hindi;Siddharth Anand;Shah Rukh Khan,Deepika Padukone,John Abraham,Dimple Kapadia
+Jawan;2023;Hindi;Atlee;Shah Rukh Khan,Nayanthara,Vijay Sethupathi,Deepika Padukone,Sanya Malhotra
+Dunki;2023;Hindi;Rajkumar Hirani;Shah Rukh Khan,Taapsee Pannu,Vicky Kaushal,Boman Irani
+Animal;2023;Hindi;Sandeep Reddy Vanga;Ranbir Kapoor,Rashmika Mandanna,Anil Kapoor,Bobby Deol,Triptii Dimri
+Gadar 2;2023;Hindi;Anil Sharma;Sunny Deol,Ameesha Patel
+Tiger 3;2023;Hindi;Maneesh Sharma;Salman Khan,Katrina Kaif,Emraan Hashmi
+Rocky Aur Rani Kii Prem Kahaani;2023;Hindi;Karan Johar;Ranveer Singh,Alia Bhatt,Dharmendra,Jaya Bachchan,Shabana Azmi
+OMG 2;2023;Hindi;Amit Rai;Akshay Kumar,Pankaj Tripathi,Yami Gautam
+Satyaprem Ki Katha;2023;Hindi;Sameer Vidwans;Kartik Aaryan,Kiara Advani
+Zara Hatke Zara Bachke;2023;Hindi;Laxman Utekar;Vicky Kaushal,Sara Ali Khan
+Tu Jhoothi Main Makkaar;2023;Hindi;Luv Ranjan;Ranbir Kapoor,Shraddha Kapoor
+Kisi Ka Bhai Kisi Ki Jaan;2023;Hindi;Farhad Samji;Salman Khan,Pooja Hegde,Venkatesh
+Adipurush;2023;Hindi;Om Raut;Prabhas,Kriti Sanon,Saif Ali Khan,Sunny Singh
+Bholaa;2023;Hindi;Ajay Devgn;Ajay Devgn,Tabu
+Dream Girl 2;2023;Hindi;Raaj Shaandilyaa;Ayushmann Khurrana,Ananya Panday
+Fukrey 3;2023;Hindi;Mrighdeep Singh Lamba;Pulkit Samrat,Varun Sharma,Richa Chadha,Pankaj Tripathi
+Sam Bahadur;2023;Hindi;Meghna Gulzar;Vicky Kaushal,Sanya Malhotra,Fatima Sana Shaikh
+12th Fail;2023;Hindi;Vidhu Vinod Chopra;Vikrant Massey,Medha Shankar
+The Kerala Story;2023;Hindi;Sudipto Sen;Adah Sharma
+Shehzada;2023;Hindi;Rohit Dhawan;Kartik Aaryan,Kriti Sanon
+Mission Raniganj;2023;Hindi;Tinu Suresh Desai;Akshay Kumar,Parineeti Chopra
+Bawaal;2023;Hindi;Nitesh Tiwari;Varun Dhawan,Janhvi Kapoor
+Fighter;2024;Hindi;Siddharth Anand;Hrithik Roshan,Deepika Padukone,Anil Kapoor
+Stree 2;2024;Hindi;Amar Kaushik;Rajkummar Rao,Shraddha Kapoor,Pankaj Tripathi,Tamannaah Bhatia
+Bhool Bhulaiyaa 3;2024;Hindi;Anees Bazmee;Kartik Aaryan,Vidya Balan,Madhuri Dixit,Triptii Dimri
+Singham Again;2024;Hindi;Rohit Shetty;Ajay Devgn,Kareena Kapoor,Deepika Padukone,Ranveer Singh,Akshay Kumar,Tiger Shroff,Arjun Kapoor
+Laapataa Ladies;2024;Hindi;Kiran Rao;Nitanshi Goel,Pratibha Ranta,Ravi Kishan
+Shaitaan;2024;Hindi;Vikas Bahl;Ajay Devgn,R. Madhavan,Jyothika
+Crew;2024;Hindi;Rajesh A Krishnan;Tabu,Kareena Kapoor,Kriti Sanon,Diljit Dosanjh
+Munjya;2024;Hindi;Aditya Sarpotdar;Sharvari
+Kill;2024;Hindi;Nikhil Nagesh Bhat;Lakshya,Raghav Juyal
+Article 370;2024;Hindi;Aditya Suhas Jambhale;Yami Gautam,Priyamani
+Teri Baaton Mein Aisa Uljha Jiya;2024;Hindi;Amit Joshi;Shahid Kapoor,Kriti Sanon
+Bade Miyan Chote Miyan;2024;Hindi;Ali Abbas Zafar;Akshay Kumar,Tiger Shroff,Prithviraj Sukumaran
+Maidaan;2024;Hindi;Amit Sharma;Ajay Devgn,Priyamani
+Chandu Champion;2024;Hindi;Kabir Khan;Kartik Aaryan
+Bad Newz;2024;Hindi;Anand Tiwari;Vicky Kaushal,Triptii Dimri,Ammy Virk
+Jigra;2024;Hindi;Vasan Bala;Alia Bhatt,Vedang Raina
+Amar Singh Chamkila;2024;Hindi;Imtiaz Ali;Diljit Dosanjh,Parineeti Chopra
+Srikanth;2024;Hindi;Tushar Hiranandani;Rajkummar Rao,Jyothika
+Mr. & Mrs. Mahi;2024;Hindi;Sharan Sharma;Rajkummar Rao,Janhvi Kapoor
+Chhaava;2025;Hindi;Laxman Utekar;Vicky Kaushal,Rashmika Mandanna,Akshaye Khanna
+Sikandar;2025;Hindi;A. R. Murugadoss;Salman Khan,Rashmika Mandanna
+Raid 2;2025;Hindi;Raj Kumar Gupta;Ajay Devgn,Riteish Deshmukh,Vaani Kapoor
+Kesari Chapter 2;2025;Hindi;Karan Singh Tyagi;Akshay Kumar,R. Madhavan,Ananya Panday
+Jaat;2025;Hindi;Gopichand Malineni;Sunny Deol,Randeep Hooda
+Housefull 5;2025;Hindi;Tarun Mansukhani;Akshay Kumar,Riteish Deshmukh,Abhishek Bachchan,Sanjay Dutt
+Sitaare Zameen Par;2025;Hindi;R. S. Prasanna;Aamir Khan,Genelia D'Souza
+Saiyaara;2025;Hindi;Mohit Suri;Ahaan Panday,Aneet Padda
+War 2;2025;Hindi;Ayan Mukerji;Hrithik Roshan,N. T. Rama Rao Jr.,Kiara Advani
+Param Sundari;2025;Hindi;Tushar Jalota;Sidharth Malhotra,Janhvi Kapoor
+Jolly LLB 3;2025;Hindi;Subhash Kapoor;Akshay Kumar,Arshad Warsi
+Thamma;2025;Hindi;Aditya Sarpotdar;Ayushmann Khurrana,Rashmika Mandanna
+Dhurandhar;2025;Hindi;Aditya Dhar;Ranveer Singh,Sanjay Dutt,Akshaye Khanna,R. Madhavan,Arjun Rampal
+Baaghi 4;2025;Hindi;A. Harsha;Tiger Shroff,Sanjay Dutt
+Tere Ishk Mein;2025;Hindi;Aanand L. Rai;Dhanush,Kriti Sanon
+K.G.F: Chapter 1;2018;Kannada;Prashanth Neel;Yash,Srinidhi Shetty
+K.G.F: Chapter 2;2022;Kannada;Prashanth Neel;Yash,Sanjay Dutt,Raveena Tandon,Srinidhi Shetty
+Kantara;2022;Kannada;Rishab Shetty;Rishab Shetty,Kishore
+Kantara: Chapter 1;2025;Kannada;Rishab Shetty;Rishab Shetty,Rukmini Vasanth
+777 Charlie;2022;Kannada;Kiranraj K;Rakshit Shetty
+Vikrant Rona;2022;Kannada;Anup Bhandari;Sudeep
+RRR;2022;Telugu;S. S. Rajamouli;N. T. Rama Rao Jr.,Ram Charan,Ajay Devgn,Alia Bhatt
+Pushpa: The Rise;2021;Telugu;Sukumar;Allu Arjun,Rashmika Mandanna,Fahadh Faasil
+Pushpa 2: The Rule;2024;Telugu;Sukumar;Allu Arjun,Rashmika Mandanna,Fahadh Faasil
+Kalki 2898 AD;2024;Telugu;Nag Ashwin;Prabhas,Deepika Padukone,Amitabh Bachchan,Kamal Haasan
+Salaar;2023;Telugu;Prashanth Neel;Prabhas,Prithviraj Sukumaran,Shruti Haasan
+Rangasthalam;2018;Telugu;Sukumar;Ram Charan,Samantha Ruth Prabhu
+Geetha Govindam;2018;Telugu;Parasuram;Vijay Deverakonda,Rashmika Mandanna
+Mahanati;2018;Telugu;Nag Ashwin;Keerthy Suresh,Dulquer Salmaan,Samantha Ruth Prabhu
+Bharat Ane Nenu;2018;Telugu;Koratala Siva;Mahesh Babu,Kiara Advani
+Ala Vaikunthapurramuloo;2020;Telugu;Trivikram Srinivas;Allu Arjun,Pooja Hegde
+Sarileru Neekevvaru;2020;Telugu;Anil Ravipudi;Mahesh Babu,Rashmika Mandanna
+Jersey;2019;Telugu;Gowtam Tinnanuri;Nani,Shraddha Srinath
+Sita Ramam;2022;Telugu;Hanu Raghavapudi;Dulquer Salmaan,Mrunal Thakur,Rashmika Mandanna
+Hi Nanna;2023;Telugu;Shouryuv;Nani,Mrunal Thakur
+Dasara;2023;Telugu;Srikanth Odela;Nani,Keerthy Suresh
+Hanu-Man;2024;Telugu;Prasanth Varma;Teja Sajja
+Devara: Part 1;2024;Telugu;Koratala Siva;N. T. Rama Rao Jr.,Saif Ali Khan,Janhvi Kapoor
+Guntur Kaaram;2024;Telugu;Trivikram Srinivas;Mahesh Babu,Sreeleela
+Akhanda;2021;Telugu;Boyapati Srinu;Nandamuri Balakrishna
+Karthikeya 2;2022;Telugu;Chandoo Mondeti;Nikhil Siddhartha
+Lucky Baskhar;2024;Telugu;Venky Atluri;Dulquer Salmaan
+Game Changer;2025;Telugu;S. Shankar;Ram Charan,Kiara Advani
+Sankranthiki Vasthunam;2025;Telugu;Anil Ravipudi;Venkatesh
+Kuberaa;2025;Telugu;Sekhar Kammula;Dhanush,Nagarjuna,Rashmika Mandanna
+They Call Him OG;2025;Telugu;Sujeeth;Pawan Kalyan,Emraan Hashmi
+Vikram;2022;Tamil;Lokesh Kanagaraj;Kamal Haasan,Vijay Sethupathi,Fahadh Faasil,Suriya
+Leo;2023;Tamil;Lokesh Kanagaraj;Vijay,Trisha Krishnan,Sanjay Dutt
+Jailer;2023;Tamil;Nelson Dilipkumar;Rajinikanth,Tamannaah Bhatia
+Master;2021;Tamil;Lokesh Kanagaraj;Vijay,Vijay Sethupathi
+Ponniyin Selvan: I;2022;Tamil;Mani Ratnam;Vikram,Aishwarya Rai,Karthi,Jayam Ravi,Trisha Krishnan
+Ponniyin Selvan: II;2023;Tamil;Mani Ratnam;Vikram,Aishwarya Rai,Karthi,Jayam Ravi,Trisha Krishnan
+2.0;2018;Tamil;S. Shankar;Rajinikanth,Akshay Kumar,Amy Jackson
+96;2018;Tamil;C. Prem Kumar;Vijay Sethupathi,Trisha Krishnan
+Kaala;2018;Tamil;Pa. Ranjith;Rajinikanth,Nana Patekar,Huma Qureshi
+Sarkar;2018;Tamil;A. R. Murugadoss;Vijay,Keerthy Suresh
+Kaithi;2019;Tamil;Lokesh Kanagaraj;Karthi
+Asuran;2019;Tamil;Vetrimaaran;Dhanush,Manju Warrier
+Bigil;2019;Tamil;Atlee;Vijay,Nayanthara
+Petta;2019;Tamil;Karthik Subbaraj;Rajinikanth,Vijay Sethupathi,Nawazuddin Siddiqui
+Viswasam;2019;Tamil;Siva;Ajith Kumar,Nayanthara
+Super Deluxe;2019;Tamil;Thiagarajan Kumararaja;Vijay Sethupathi,Samantha Ruth Prabhu,Fahadh Faasil
+Darbar;2020;Tamil;A. R. Murugadoss;Rajinikanth,Nayanthara
+Soorarai Pottru;2020;Tamil;Sudha Kongara;Suriya,Aparna Balamurali
+Jai Bhim;2021;Tamil;T. J. Gnanavel;Suriya
+Karnan;2021;Tamil;Mari Selvaraj;Dhanush
+Doctor;2021;Tamil;Nelson Dilipkumar;Sivakarthikeyan
+Maanaadu;2021;Tamil;Venkat Prabhu;Silambarasan
+Beast;2022;Tamil;Nelson Dilipkumar;Vijay,Pooja Hegde
+Valimai;2022;Tamil;H. Vinoth;Ajith Kumar
+Love Today;2022;Tamil;Pradeep Ranganathan;Pradeep Ranganathan
+Thiruchitrambalam;2022;Tamil;Mithran Jawahar;Dhanush,Nithya Menen
+Varisu;2023;Tamil;Vamshi Paidipally;Vijay,Rashmika Mandanna
+Thunivu;2023;Tamil;H. Vinoth;Ajith Kumar
+Captain Miller;2024;Tamil;Arun Matheswaran;Dhanush
+Raayan;2024;Tamil;Dhanush;Dhanush
+Maharaja;2024;Tamil;Nithilan Saminathan;Vijay Sethupathi
+The Greatest of All Time;2024;Tamil;Venkat Prabhu;Vijay
+Amaran;2024;Tamil;Rajkumar Periasamy;Sivakarthikeyan,Sai Pallavi
+Vettaiyan;2024;Tamil;T. J. Gnanavel;Rajinikanth,Amitabh Bachchan,Fahadh Faasil
+Indian 2;2024;Tamil;S. Shankar;Kamal Haasan,Siddharth
+Dragon;2025;Tamil;Ashwath Marimuthu;Pradeep Ranganathan
+Good Bad Ugly;2025;Tamil;Adhik Ravichandran;Ajith Kumar,Trisha Krishnan
+Coolie;2025;Tamil;Lokesh Kanagaraj;Rajinikanth,Nagarjuna,Aamir Khan,Shruti Haasan
+Lucifer;2019;Malayalam;Prithviraj Sukumaran;Mohanlal,Vivek Oberoi,Manju Warrier,Tovino Thomas
+Kumbalangi Nights;2019;Malayalam;Madhu C. Narayanan;Fahadh Faasil,Shane Nigam,Soubin Shahir
+Ayyappanum Koshiyum;2020;Malayalam;Sachy;Prithviraj Sukumaran,Biju Menon
+Drishyam 2;2021;Malayalam;Jeethu Joseph;Mohanlal,Meena
+Minnal Murali;2021;Malayalam;Basil Joseph;Tovino Thomas
+Joji;2021;Malayalam;Dileesh Pothan;Fahadh Faasil
+Hridayam;2022;Malayalam;Vineeth Sreenivasan;Pranav Mohanlal,Kalyani Priyadarshan
+Bheeshma Parvam;2022;Malayalam;Amal Neerad;Mammootty
+2018;2023;Malayalam;Jude Anthany Joseph;Tovino Thomas,Kunchacko Boban
+Kannur Squad;2023;Malayalam;Roby Varghese Raj;Mammootty
+Premalu;2024;Malayalam;Girish A. D.;Naslen,Mamitha Baiju
+Manjummel Boys;2024;Malayalam;Chidambaram;Soubin Shahir,Sreenath Bhasi
+Aavesham;2024;Malayalam;Jithu Madhavan;Fahadh Faasil
+Aadujeevitham;2024;Malayalam;Blessy;Prithviraj Sukumaran,Amala Paul
+Bramayugam;2024;Malayalam;Rahul Sadasivan;Mammootty
+L2: Empuraan;2025;Malayalam;Prithviraj Sukumaran;Mohanlal,Prithviraj Sukumaran,Tovino Thomas
+Thudarum;2025;Malayalam;Tharun Moorthy;Mohanlal,Shobana
+Lokah Chapter 1: Chandra;2025;Malayalam;Dominic Arun;Kalyani Priyadarshan,Naslen

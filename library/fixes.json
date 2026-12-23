@@ -1,0 +1,6 @@
+{
+  "_how": "Accepted reports go here. 'prompt' must match the question exactly. 'answer' may list other spellings after |. 'like' is optional: the new answer becomes about as rare as that existing answer. Save, push, done.",
+  "_example": { "prompt": "Name a fruit", "answer": "Jabuticaba|Brazilian grapetree", "like": "Lychee" },
+  "add": [],
+  "remove": []
+}

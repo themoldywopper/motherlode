@@ -1,0 +1,61 @@
+{
+ "built": "2026-12-23",
+ "modes": {
+  "solo": {
+   "packs": 2209,
+   "questions": 15463,
+   "answers": 3953464,
+   "aliases": 1980561,
+   "bytes": 34775734
+  },
+  "daily": {
+   "packs": 730,
+   "questions": 5110,
+   "answers": 1352025,
+   "aliases": 601632,
+   "bytes": 11123675
+  },
+  "arena": {
+   "packs": 1473,
+   "questions": 10311,
+   "answers": 2590537,
+   "aliases": 1320255,
+   "bytes": 22792748
+  }
+ },
+ "reserve": {
+  "questions": 2692
+ },
+ "total": {
+  "questions": 30884,
+  "withReserve": 33576,
+  "answers": 7896026,
+  "aliases": 3902448,
+  "distinctPrompts": 30884
+ },
+ "byCategory": {
+  "words": 9817,
+  "books": 1682,
+  "people": 5189,
+  "places": 1871,
+  "science": 648,
+  "everyday": 984,
+  "nature": 549,
+  "music": 1940,
+  "food": 302,
+  "body": 393,
+  "culture": 212,
+  "sport": 1980,
+  "film": 4405,
+  "history": 211,
+  "games": 191,
+  "brands": 510
+ },
+ "byQuality": {
+  "2": 4224,
+  "3": 9541,
+  "4": 13352,
+  "5": 3767
+ },
+ "dailyStart": "2026-12-23"
+}

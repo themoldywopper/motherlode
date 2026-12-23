@@ -1,0 +1,8 @@
+{
+  "region": "asia-southeast1",
+  "minInstances": 0,
+  "maxInstances": 10,
+  "concurrency": 80,
+  "memory": "512MiB",
+  "timeoutSeconds": 30
+}
