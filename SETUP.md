@@ -135,6 +135,17 @@ Your code is now safe on GitHub. For automatic deploys:
 
 ## Part 6 · Looking after it
 
+**Installing an update zip:** open your Codespace, upload `motherlode-update.zip` to the top of the file list, then run these one at a time in the terminal:
+```
+unzip -o motherlode-update.zip
+rm motherlode-update.zip
+npm run deploy:free
+git add -A
+git commit -m "Update"
+git push
+```
+Use `npm run deploy` instead of `npm run deploy:free` if you have switched multiplayer on.
+
 **"This should count" reports:** Firebase console → Realtime Database → open **reports**. Each entry shows the prompt and what the player typed.
 To accept one, add it to `library/fixes.json` (examples are inside the file) and push. The next deploy includes it.
 

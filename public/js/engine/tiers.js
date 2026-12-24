@@ -7,7 +7,21 @@ export const TIERS = [
   { id: 4, name: 'Fire Opal', short: 'Fire Opal', color: '#F0708A', lo: 750, hi: 950, coins: 50, emoji: '🟥', line: 'Hardly anyone finds this' },
   { id: 5, name: 'Motherlode', short: 'Motherlode', color: '#F2C230', lo: 1200, hi: 1200, coins: 90, emoji: '🌟', line: 'The legend is real' },
 ];
-export const DRY = { id: -1, name: 'Dry hole', short: 'Dry hole', color: '#6b6561', emoji: '⬛', line: 'Nothing this time' };
+/** What the game says about a find. Picked at random. */
+export const LINES = [
+  ['Everyone digs here.', 'The worms have heard that one.', 'Safe. Very safe.', 'First thing anyone would say.'],
+  ['Something shiny. Slightly shiny.', 'Worth washing off.', 'A bit deeper than most people bother.'],
+  ['A proper find.', 'Now you’re digging.', 'Most people walked right past it.'],
+  ['Cracked it open. Beautiful.', 'Where did that come from?', 'Your brain has a basement.'],
+  ['Hardly anyone finds this.', 'Somebody frame that answer.', 'The rocks are impressed.'],
+  ['The legend is real.', 'They’ll name a mine after you.', 'Drop the pick. Walk away.'],
+];
+export const DRY_LINES = ['Nothing but gravel this time.', 'The drill hit a stubborn rock.', 'Shake it off. Dig on.'];
+/** How rare an answer is, in words. rank 1 = the first thing people think of. */
+export const rarity = (rank, of) => rank <= 1 ? 'the most obvious answer' : rank === of ? 'the rarest one there is' : `${(rank - 1).toLocaleString('en-US')} ${rank === 2 ? 'answer is' : 'answers are'} more obvious`;
+/** True when a find only just missed the next tier. */
+export const almost = (tier, metres) => { const T = TIERS[tier]; return !!T && tier < 5 && metres < T.hi && metres >= T.hi - (T.hi - T.lo) * 0.14; };
+export const DRY = { id: -1, name: 'Dry hole', short: 'Dry hole', color: '#a39a90', emoji: '⬛', line: 'Nothing this time' };
 export const tierInfo = t => TIERS[t] || DRY;
 // Answers are stored from most to least commonly thought of. log(rank)/log(count) gives an even feel for short and long lists.
 const CUTS = [0, 0.24, 0.45, 0.63, 0.8, 0.955, 1];

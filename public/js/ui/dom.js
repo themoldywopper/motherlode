@@ -2,6 +2,8 @@ export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+/** Capital first letter for answers stored all in small letters. */
+export const nice = s => s && s === s.toLowerCase() ? s[0].toUpperCase() + s.slice(1) : s;
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const metres = n => fmt(n) + ' m';

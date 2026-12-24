@@ -6,10 +6,11 @@ export function dayNumber(date, start) {
   const [y, m, d] = start.split('-').map(Number), a = Date.UTC(y, m - 1, d), b = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
   return Math.round((b - a) / 864e5) + 1;
 }
-/** Picks a pack nobody in `seenSets` has had. Earlier packs are the most fun, so choose among the first unseen ones. Returns null when none is left. */
-export function pickUnseen(prefix, count, seenSets, random = Math.random, window = 24) {
-  const free = [];
-  for (let i = 1; i <= count && free.length < window; i++) { const id = prefix + i; let ok = true; for (const s of seenSets) if (s.has(id)) { ok = false; break; } if (ok) free.push(id); }
+/** Picks a pack nobody in `seenSets` has had. Earlier packs are the most fun, so choose among the first unseen ones; just under half the time choose from
+ *  the newest additions instead (packs from `newFrom` on), so fresh questions turn up straight away. Returns null when none is left. */
+export function pickUnseen(prefix, count, seenSets, random = Math.random, window = 24, newFrom = 0) {
+  const look = (start, end) => { const free = []; for (let i = start; i <= end && free.length < window; i++) { const id = prefix + i; let ok = true; for (const s of seenSets) if (s.has(id)) { ok = false; break; } if (ok) free.push(id); } return free; };
+  let free = newFrom > 1 && random() < 0.45 ? look(newFrom, Math.min(count, newFrom + 69)) : []; if (!free.length) free = look(1, count);
   return free.length ? free[Math.floor(random() * free.length)] : null;
 }
 export function countUnseen(prefix, count, seen) { let n = 0; for (let i = 1; i <= count; i++) if (!seen.has(prefix + i)) n++; return n; }

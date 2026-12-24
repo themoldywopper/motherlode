@@ -5,13 +5,13 @@ import fs from 'node:fs'; import path from 'node:path'; import { published } fro
 import { createReferee } from '../functions/referee/referee.js'; import { memoryStore } from '../functions/referee/store.js'; import { openLibrary } from '../functions/referee/library.js';
 const GAMES = +process.argv[2] || 1000, PLAYERS = +process.argv[3] || 48, rand = rng(2026), pick = a => a[Math.floor(rand() * a.length)];
 const packs = new Map(); let count = { s: 0, d: 0, a: 0 }; for (const { pack, q } of published(path.join(import.meta.dirname, '../library'))) { if (!packs.has(pack)) { packs.set(pack, []); count[pack[0]]++; } packs.get(pack).push([q.id, promptKey(q.p, q.word), q.p]); }
-let now = Date.UTC(2026, 11, 24, 6); const clock = () => now, store = memoryStore(clock), library = openLibrary(), ref = createReferee({ store, library, clock, random: rand });
+const newFrom = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../library/stats.json'))).modes.solo.newFrom || 0; let now = Date.UTC(2026, 11, 24, 6); const clock = () => now, store = memoryStore(clock), library = openLibrary(), ref = createReferee({ store, library, clock, random: rand });
 const people = Array.from({ length: PLAYERS }, (_, i) => ({ uid: 'player' + String(i).padStart(3, '0'), ids: new Set(), texts: new Set(), devices: [new Set(), new Set()], games: 0 })), byMode = {}; let repeats = 0, shown = 0, raceLost = 0;
 for (const p of people) await store.update({ [`users/${p.uid}/name`]: 'P' + p.uid.slice(-3), [`users/${p.uid}/createdAt`]: 1 });
 function show(p, pack, mode) { for (const [id, text, prompt] of packs.get(pack)) { shown++; if (p.ids.has(id) || p.texts.has(text)) { repeats++; console.log('REPEAT', p.uid, mode, pack, prompt); } p.ids.add(id); p.texts.add(text); } p.games++; byMode[mode] = (byMode[mode] || 0) + 1; }
 const book = async (uid, pack) => (await store.tx(`seen/${uid}/${pack}`, cur => cur === null ? now : undefined)).committed; // what the database rule enforces
 const fresh = async (p, d) => { p.devices[d] = new Set(await store.keys(`seen/${p.uid}`, '')); return p.devices[d]; };
-async function solo(p, d, stale) { const seen = stale ? p.devices[d] : await fresh(p, d); for (let t = 0; t < 40; t++) { const id = pickUnseen('s', count.s, [seen], rand); if (!id) return 'out'; if (await book(p.uid, id)) { seen.add(id); show(p, id, 'solo'); return id; } raceLost++; seen.add(id); } }
+async function solo(p, d, stale) { const seen = stale ? p.devices[d] : await fresh(p, d); for (let t = 0; t < 40; t++) { const id = pickUnseen('s', count.s, [seen], rand, 24, newFrom); if (!id) return 'out'; if (await book(p.uid, id)) { seen.add(id); show(p, id, 'solo'); return id; } raceLost++; seen.add(id); } }
 async function finish(id, uids) { for (let guard = 0; guard < 40; guard++) { const pub = await store.get(`matches/${id}/pub`); if (!pub || pub.phase === 'done' || pub.phase === 'dead') return pub; now = Math.max(now + 200, (pub.wake || pub.until) + 1); await ref.handle(uids[0], 'tick', { matchId: id }); } }
 let games = 0, day = 1, out = 0;
 while (games < GAMES) {

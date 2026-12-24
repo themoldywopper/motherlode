@@ -10,7 +10,7 @@ export function openLibrary(dir = process.env.MOTHERLODE_DATA || defaultDir) {
   const wordsFile = path.join(dir, 'words.bin');
   const realWords = fs.existsSync(wordsFile) ? new WordFilter(new Uint8Array(fs.readFileSync(wordsFile))) : null;
   return {
-    ids, realWords,
+    ids, realWords, fresh: archives.length > 2 ? archives[archives.length - 1].ids.slice(0, 70) : [], // the first digs of the latest additions
     pack(id) {
       let p = cache.get(id); if (p) { cache.delete(id); cache.set(id, p); return p; }
       const a = home.get(id); if (!a) return null; p = a.get(id); cache.set(id, p); if (cache.size > 40) cache.delete(cache.keys().next().value); return p;

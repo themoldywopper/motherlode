@@ -18,7 +18,7 @@ const app = window.motherlode = {
   world: null, current: null, name: '',
   go(name, params = {}) {
     const make = screens[name]; if (!make) return; const old = this.current; if (old) { try { old.destroy(); } catch (e) { console.error(e); } old.el.remove(); }
-    this.name = name; document.body.dataset.screen = name; let s; try { s = make(this, params); } catch (e) { console.error(e); if (name !== 'home') { toast('Something went wrong. Back to the start.', 'bad'); return this.go('home'); } throw e; }
+    this.name = name; document.body.dataset.screen = name; document.body.dataset.sky = this.world.sky; let s; try { s = make(this, params); } catch (e) { console.error(e); if (name !== 'home') { toast('Something went wrong. Back to the start.', 'bad'); return this.go('home'); } throw e; }
     this.current = s; $('#ui').replaceChildren(s.el);
   },
   applyLoadout() { this.world.setLoadout({ ...player.profile.equip }); },
@@ -28,6 +28,8 @@ const app = window.motherlode = {
 function fit() { const v = window.visualViewport, H = window.innerHeight, h = v ? v.height : H, o = v ? v.offsetTop : 0, kb = h < H * 0.78 && document.activeElement && document.activeElement.tagName === 'INPUT', r = document.documentElement.style; r.setProperty('--vvh', (kb ? h : H) + 'px'); r.setProperty('--vvo', (kb ? o : 0) + 'px'); r.setProperty('--lift', (kb ? clamp(H * 0.38 - h * 0.33 - o, 0, H) : 0) + 'px'); document.body.classList.toggle('kb', !!kb); }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); } addEventListener('resize', () => { fit(); app.world && app.world.resize(); }); document.addEventListener('focusin', () => setTimeout(fit, 60)); document.addEventListener('focusout', () => setTimeout(fit, 60));
 for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, () => sound.unlock(), { passive: true });
+// little touches: taps knock chips loose, and Pip the lamp beetle follows your pointer
+addEventListener('pointerdown', e => { if (app.world) app.world.puff(e.clientX, e.clientY, 5); }, { passive: true }); addEventListener('pointermove', e => { if (app.world && e.pointerType === 'mouse') app.world.lure(e.clientX, e.clientY); }, { passive: true }); document.addEventListener('pointerleave', () => app.world && app.world.lure(null));
 addEventListener('error', e => console.error('Unexpected', e.message));
 
 async function boot() {

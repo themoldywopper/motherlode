@@ -2,11 +2,12 @@
  "built": "2026-12-23",
  "modes": {
   "solo": {
-   "packs": 2209,
-   "questions": 15463,
-   "answers": 3953464,
-   "aliases": 1980561,
-   "bytes": 34775734
+   "packs": 2413,
+   "questions": 16891,
+   "answers": 4217838,
+   "aliases": 2183084,
+   "bytes": 34775734,
+   "newFrom": 2210
   },
   "daily": {
    "packs": 730,
@@ -16,21 +17,22 @@
    "bytes": 11123675
   },
   "arena": {
-   "packs": 1473,
-   "questions": 10311,
-   "answers": 2590537,
-   "aliases": 1320255,
-   "bytes": 22792748
+   "packs": 1609,
+   "questions": 11263,
+   "answers": 2823884,
+   "aliases": 1498621,
+   "bytes": 22792748,
+   "newFrom": 1474
   }
  },
  "reserve": {
-  "questions": 2692
+  "questions": 384
  },
  "total": {
-  "questions": 30884,
+  "questions": 33264,
   "withReserve": 33576,
-  "answers": 7896026,
-  "aliases": 3902448,
+  "answers": 8393747,
+  "aliases": 4283337,
   "distinctPrompts": 30884
  },
  "byCategory": {

@@ -24,7 +24,8 @@ export function createReferee({ store, library, clock = Date.now, random = Math.
     if (!library.ids.length) fail('no-library', 'The multiplayer questions are missing on the server. Run "node tools/build.mjs" and deploy again.');
     const seen = await Promise.all(uids.map(async u => new Set(await store.keys(`seen/${u}`, 'a')))), now = clock();
     for (let attempt = 0; attempt < 12; attempt++) {
-      const free = []; for (const id of library.ids) { if (seen.some(s => s.has(id))) continue; free.push(id); if (free.length >= 24) break; }
+      const look = ids => { const out = []; for (const id of ids) { if (seen.some(s => s.has(id))) continue; out.push(id); if (out.length >= 24) break; } return out; };
+      let free = library.fresh?.length && random() < 0.45 ? look(library.fresh) : []; if (!free.length) free = look(library.ids); // the newest additions turn up often
       if (!free.length) { const out = uids.filter((u, i) => library.ids.every(id => seen[i].has(id))); fail('out-of-questions', out.length ? 'You have dug through every multiplayer question there is! New ones are added regularly, so please come back soon.' : 'There is no question set left that is new to everyone here. Try a match with other players, or come back when new questions are added.', { out }); }
       const id = free[Math.floor(random() * free.length)], got = await Promise.all(uids.map(u => store.tx(`seen/${u}/${id}`, cur => cur === null ? now : undefined)));
       if (got.every(r => r.committed)) { const most = Math.max(...seen.map(s => s.size)) + 1; store.tx('usage/arena', cur => (cur || 0) < most ? most : undefined).catch(() => {}); return id; } // tells the question generator how much is left
@@ -207,10 +208,10 @@ export function createReferee({ store, library, clock = Date.now, random = Math.
       if (err) fail(err, err === 'not-in-match' ? 'You are not part of this match.' : 'That match no longer exists.'); await after(matchId, before, r.value);
       return { changed: r.committed, phase: r.value.pub.phase, round: r.value.pub.round, now };
     },
-    async submit(uid, { matchId, round, text }) {
+    async submit(uid, { matchId, round, text, last }) {
       const path = matchOf(matchId), now = clock(); if (!Number.isInteger(round) || round < 0 || round > 6 || typeof text !== 'string') fail('bad-request', 'That answer could not be read.');
       if (!text.trim()) return { status: 'no' }; text = text.slice(0, 90); let before = null, err = null, out = null;
-      const r = await store.tx(path, m => { err = null; out = null; before = null; if (!m || !m.pub) { err = 'match-not-found'; return undefined; } if (!m.pub.players[uid] || m.pub.players[uid].bot) { err = 'not-in-match'; return undefined; } before = m.pub.phase; const a = answer(m, uid, round, text, now, cx); out = a.out; return a.changed ? m : undefined; });
+      const r = await store.tx(path, m => { err = null; out = null; before = null; if (!m || !m.pub) { err = 'match-not-found'; return undefined; } if (!m.pub.players[uid] || m.pub.players[uid].bot) { err = 'not-in-match'; return undefined; } before = m.pub.phase; const a = answer(m, uid, round, text, now, cx, last === true); out = a.out; return a.changed ? m : undefined; });
       if (err) fail(err, err === 'not-in-match' ? 'You are not part of this match.' : 'That match no longer exists.'); await after(matchId, before, r.value); return out;
     },
     async leaveMatch(uid, { matchId }) {

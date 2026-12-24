@@ -39,14 +39,21 @@ class Sound {
     const am = c.createGain(); am.gain.value = 0.65; lfo.connect(lg); lg.connect(am.gain); o.connect(lp); o2.connect(lp); lp.connect(am); n.connect(bp); bp.connect(ng); ng.connect(am); am.connect(g); g.connect(this.sfx); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.13 + 0.12 * power, t + 0.18);
     for (const x of [o, o2, n, lfo]) x.start(); this.loop = { g, o, o2, bp, lfo, lp, nodes: [o, o2, n, lfo] }; this.drillPower(power);
   }
-  drillPower(p) { const L = this.loop; if (!L) return; const t = this.t; L.o.frequency.setTargetAtTime(42 + 60 * p, t, 0.12); L.o2.frequency.setTargetAtTime(63 + 92 * p, t, 0.12); L.bp.frequency.setTargetAtTime(380 + 1500 * p, t, 0.12); L.lfo.frequency.setTargetAtTime(13 + 22 * p, t, 0.12); L.lp.frequency.setTargetAtTime(320 + 900 * p, t, 0.12); }
+  drillPower(p) { const L = this.loop; if (!L || Math.abs(p - (L.p ?? -1)) < 0.05) return; L.p = p; const t = this.t; L.o.frequency.setTargetAtTime(42 + 60 * p, t, 0.12); L.o2.frequency.setTargetAtTime(63 + 92 * p, t, 0.12); L.bp.frequency.setTargetAtTime(380 + 1500 * p, t, 0.12); L.lfo.frequency.setTargetAtTime(13 + 22 * p, t, 0.12); L.lp.frequency.setTargetAtTime(320 + 900 * p, t, 0.12); }
   drillStop() { const L = this.loop; if (!L) return; this.loop = null; const t = this.t; L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(0.0001, t, 0.05); for (const x of L.nodes) x.stop(t + 0.4); }
   play(name, o = {}) {
     if (!this.ctx || this.ctx.state !== 'running') return; const now = this.t; if (now - (this.last[name] || -1) < 0.03) return; this.last[name] = now;
     const s = this;
     switch (name) {
       case 'tap': s.tone({ f: 520, to: 340, dur: 0.06, vol: 0.12, type: 'triangle' }); break;
-      case 'type': s.tone({ f: 900 + Math.random() * 260, dur: 0.02, vol: 0.035, type: 'square' }); break;
+      case 'type': { const n = Math.min(24, o.n || 0); s.tone({ f: 620 + n * 34 + Math.random() * 60, dur: 0.025, vol: 0.05, type: 'triangle' }); s.noise({ dur: 0.02, vol: 0.05, type: 'highpass', f: 3200 }); break; }
+      case 'maybe': s.bell(76, 0, 0.09, 0.3, 0.2); s.bell(81, 0.09, 0.1, 0.45, 0.3); break;
+      case 'mark': { const n = [60, 64, 67, 72, 76, 84][o.id || 0]; s.bell(n + 12, 0, 0.13 + (o.id || 0) * 0.015, 0.7, 0.6); s.bell(n + 19, 0.05, 0.07, 0.6, 0.6); s.thud(0, 0.3 + (o.id || 0) * 0.06, 130); s.noise({ dur: 0.18, vol: 0.12, type: 'highpass', f: 2600, wet: 0.3 }); break; }
+      case 'coinfly': s.bell(88 + Math.min(10, (o.n || 0) % 11), 0, 0.055, 0.16, 0.1); break;
+      case 'deeper': s.noise({ dur: 0.32, vol: 0.16, type: 'bandpass', f: 1600, to: 240, q: 1.4 }); s.tone({ f: 420, to: 130, dur: 0.24, vol: 0.12, type: 'triangle' }); s.thud(0.16, 0.3, 120); break;
+      case 'best': [72, 76, 79, 84, 88].forEach((n, i) => s.bell(n, i * 0.06, 0.12, 0.9, 0.5)); s.brass(60, 0, 0.7, 0.06); s.brass(67, 0, 0.7, 0.06); break;
+      case 'roll': { const b = 64 + Math.min(7, o.n || 2) * 2; [0, 4, 7].forEach((d, i) => s.bell(b + d, i * 0.055, 0.09, 0.4, 0.3)); break; }
+      case 'stamp': s.thud(0, 0.32, 150); s.bell(60 + [0, 4, 7, 12, 16, 19][Math.max(0, o.t || 0)], 0.01, o.t < 0 ? 0 : 0.1, 0.4, 0.3); break;
       case 'open': s.noise({ dur: 0.12, vol: 0.08, type: 'bandpass', f: 600, to: 1800 }); s.tone({ f: 260, to: 420, dur: 0.1, vol: 0.09, type: 'triangle' }); break;
       case 'close': s.tone({ f: 400, to: 230, dur: 0.1, vol: 0.09, type: 'triangle' }); break;
       case 'prompt': s.noise({ dur: 0.18, vol: 0.09, type: 'bandpass', f: 300, to: 1300 }); s.thud(0.1, 0.22, 150); s.bell(72, 0.12, 0.05, 0.4); break;

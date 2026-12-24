@@ -106,7 +106,7 @@ export function createMultiplayer(cx) {
     check: async () => { try { const r = await call('ping'); return { ok: r.packs > 0, ...r }; } catch (e) { return { ok: false, code: e.code, message: e.message }; } },
     createRoom: async ({ mode }) => { await ready(); return call('createRoom', { mode }); }, joinRoom: async code => { await ready(); return call('joinRoom', { code: cleanCode(code) }); }, leaveRoom: code => call('leaveRoom', { code: cleanCode(code) }),
     setTeam: (code, team) => call('setTeam', { code: cleanCode(code), team }), addBot: (code, team) => call('addBot', { code: cleanCode(code), team }), removeBot: (code, id) => call('removeBot', { code: cleanCode(code), id }), startRoom: code => call('startRoom', { code: cleanCode(code) }),
-    submit: ({ matchId, round, text }) => call('submit', { matchId, round, text }), tick: matchId => call('tick', { matchId }), rematch: matchId => call('rematch', { matchId }), leaveMatch: matchId => call('leaveMatch', { matchId }),
+    submit: ({ matchId, round, text, last }) => call('submit', { matchId, round, text, ...(last ? { last: true } : {}) }), tick: matchId => call('tick', { matchId }), rematch: matchId => call('rematch', { matchId }), leaveMatch: matchId => call('leaveMatch', { matchId }),
     /** The match this player can still return to, or null. */
     async activeMatch() { const uid = me(); if (!uid) return null; const id = (await within(fb.get(at('active/' + uid)))).val(); if (!id) return null; const p = await within(fb.get(at(`matches/${id}/pub`))).then(s => s.val(), () => null); return p && p.phase !== 'done' && p.phase !== 'dead' && !(p.left && p.left[uid]) && now() < p.until + 60000 ? id : null; },
     dispose() { endQueue(); for (const p of [...here.values()]) p.stop(); },

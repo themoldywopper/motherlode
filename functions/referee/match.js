@@ -1,5 +1,5 @@
 // The match state machine: plain functions that change a match object. No network, no clock of its own.
-import { judge, answerName } from '../engine/match.js'; import { tierOf, metresOf, coinsForDig, MODES, ROUNDS } from '../engine/tiers.js'; import { planBot } from './bots.js';
+import { judge, answerName } from '../engine/match.js'; import { strictKey } from '../engine/normalize.js'; import { tierOf, metresOf, coinsForDig, MODES, ROUNDS } from '../engine/tiers.js'; import { planBot } from './bots.js';
 
 export const TIMING = { intro: 4000, question: 25000, grace: 400, reveal: 6500, big: { 4: 1400, 5: 3200 }, away: 6000, dead: 60000, gone: 20000, queueStale: 30000, fillAfter: 8000 };
 export const FAST = { intro: 250, question: 1600, grace: 150, reveal: 350, big: { 4: 80, 5: 180 }, away: 500, dead: 6000, gone: 900, queueStale: 4000, fillAfter: 500 };
@@ -23,7 +23,7 @@ export function newMatch({ id, mode, players, packId, now, timing, room = null, 
 function openRound(m, round, now, cx) {
   const p = m.pub, q = cx.library.pack(m.srv.pack).q[round];
   Object.assign(p, { phase: 'question', round, startsAt: now, endsAt: now + cx.timing.question, until: now + cx.timing.question + cx.timing.grace, prompt: q.p, cat: q.c, qid: q.id, locked: null, reveal: null, examples: null });
-  m.srv.now = {}; m.srv.bots = {};
+  m.srv.now = {}; m.srv.bots = {}; m.srv.maybe = null;
   for (const id of Object.keys(p.players)) if (p.players[id].bot && !p.left?.[id]) m.srv.bots[id] = planBot(q, now, cx.timing.question, cx.random);
   setWake(m);
 }
@@ -46,7 +46,8 @@ function allDone(m, now, cx) {
   return here.every(u => p.locked?.[u]) && Object.entries(m.srv.bots || {}).every(([id, b]) => p.locked?.[id] || !b.at);
 }
 function closeRound(m, now, cx) {
-  const p = m.pub, q = cx.library.pack(m.srv.pack).q[p.round], n = q.a.length, got = m.srv.now || {}, reveal = {}, first = {};
+  const p = m.pub, q = cx.library.pack(m.srv.pack).q[p.round], n = q.a.length, got = (m.srv.now ||= {}), reveal = {}, first = {};
+  for (const [uid, g] of Object.entries(m.srv.maybe || {})) if (!got[uid] && !p.left?.[uid]) got[uid] = g; // time ran out on an open suggestion: it counts
   const order = Object.keys(p.players).sort((a, b) => (got[a]?.at ?? Infinity) - (got[b]?.at ?? Infinity) || p.players[a].slot - p.players[b].slot);
   for (const uid of order) {
     const g = got[uid], team = p.players[uid].team; if (!g) { reveal[uid] = { tier: -1, metres: 0 }; continue; }
@@ -79,16 +80,22 @@ export function advance(m, now, cx) {
   const moved = moveBots(m, now, cx); if (now >= p.until || allDone(m, now, cx)) { closeRound(m, now, cx); return true; }
   if (moved) setWake(m); return moved;
 }
-/** One typed answer. Returns {out, changed}. The tier is never revealed here. */
-export function answer(m, uid, round, text, now, cx) {
+/** One typed answer. Returns {out, changed}. The tier is never revealed here.
+ *  A typo or half a name comes back as "maybe" with the answer we think was meant: sending that answer confirms it, sending something else drops it,
+ *  and running out of time confirms it. last = sent by the player's screen as the clock hit zero, so there is no time left to ask. */
+export function answer(m, uid, round, text, now, cx, last = false) {
   const p = m.pub; if (p.phase !== 'question' || p.round !== round) return { out: { status: 'late' }, changed: false };
   if (now > p.endsAt + cx.timing.grace) return { out: { status: 'late' }, changed: advance(m, now, cx) };
   if (p.locked?.[uid]) return { out: { status: 'locked', answer: m.srv.now?.[uid] ? answerName(cx.library.pack(m.srv.pack).q[round], m.srv.now[uid].i) : '' }, changed: false };
   if (p.left?.[uid]) return { out: { status: 'late' }, changed: false };
-  const q = cx.library.pack(m.srv.pack).q[round], v = judge(q, text, { realWords: cx.library.realWords });
-  if (v.status !== 'ok') return { out: { status: v.status === 'near' ? 'near' : 'no' }, changed: false };
-  lock(m, uid, { i: v.index, at: now, text: String(text).trim().slice(0, 60) }); setWake(m); advance(m, now, cx);
-  return { out: { status: 'ok', answer: v.answer }, changed: true };
+  const q = cx.library.pack(m.srv.pack).q[round], open = m.srv.maybe?.[uid], typed = String(text).trim().slice(0, 60);
+  const take = (i, said) => { lock(m, uid, { i, at: now, text: said }); if (m.srv.maybe) delete m.srv.maybe[uid]; setWake(m); advance(m, now, cx); return { out: { status: 'ok', answer: answerName(q, i) }, changed: true }; };
+  if (open && strictKey(answerName(q, open.i)) === strictKey(text)) return take(open.i, open.text);
+  const v = judge(q, text, { realWords: cx.library.realWords });
+  if (v.status === 'ok' || (v.status === 'maybe' && last)) return take(v.index, typed);
+  if (v.status === 'maybe') { (m.srv.maybe ||= {})[uid] = { i: v.index, at: now, text: typed }; return { out: { status: 'maybe', answer: v.answer }, changed: true }; }
+  if (open) delete m.srv.maybe[uid];
+  return { out: { status: v.status === 'near' || v.status === 'many' ? v.status : 'no' }, changed: !!open };
 }
 /** A player walks out for good. */
 export function leave(m, uid, now, cx) {

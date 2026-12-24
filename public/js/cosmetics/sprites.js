@@ -34,3 +34,18 @@ export function gem(color, big = false) {
   c = document.createElement('canvas'); c.width = rows[0].length; c.height = rows.length; const g = c.getContext('2d'), m = { c: color, h: '#ffffff', d: 'rgba(0,0,0,.35)' };
   rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (m[r[x]]) { if (r[x] === 'd' || r[x] === 'h') { g.fillStyle = color; g.fillRect(x, y, 1, 1); } g.fillStyle = m[r[x]]; g.globalAlpha = r[x] === 'h' ? 0.6 : 1; g.fillRect(x, y, 1, 1); g.globalAlpha = 1; } }); cache.set(key, c); return c;
 }
+
+/** Big pictures for the six finds (and the dry hole), left half mirrored, drawn for this game. */
+const FIND = [
+  ['b:#a9805b d:#7f5c3f h:#c9a27a g:#83c064 G:#5c9643', '.....g..|....ggg.|....gggG|......gG|.......G|....hhhG|..hhbbbb|.hbbbdbb|.bbbbbbb|hbbdbbbb|bbbbbbdb|bdbbbbbb|bbbbdbbb|.ddddddd'],
+  ['b:#e09a4a d:#a9682a h:#ffd99a w:#ffffff', '........|....hhhh|...hwwbb|..hwwbbb|..hwbbbb|.hbbbbbb|.hbbbbdd|hbbbbddb|hbbbbbbb|bbbdbbbb|bbddbbbb|.bddddbb|..dddddd|....dddd'],
+  ['b:#c9d3da d:#7f8c96 h:#ffffff m:#a9b6bf', '........|....hhhh|...hbbbb|...hbbbb|..mmmmmm|..dddddd|........|.hhhhhhh|hbbbbbbb|hbbbbbbb|mmmmmmmm|mmmmmmmm|dddddddd|........'],
+  ['k:#5a5468 l:#8d86a0 b:#a58be8 d:#7a5fc4 h:#efe6ff w:#ffffff', '....kkkk|..kkkkkk|.kkkllll|.kklbbbb|kklbbdbh|kklbdbhh|kklbbbhw|kklbdhww|kklbbbhw|kklbdbhh|.klbbdbh|.kklbbbb|..kkllll|....kkkk'],
+  ['b:#f0708a d:#b83e5c h:#ffd0d8 o:#ffb03a y:#ffe58a', '....hhhh|..hhbbbb|.hbbbboo|hbbbbooy|hbbbooyy|hbbboyyy|.hbbooyy|.dbbbooy|..dbbboo|...dbbbo|....dbbb|.....dbb|......db|.......d'],
+  ['y:#f2c230 h:#fff2b0 o:#c98a16 w:#ffffff r:#f0708a', '.......y|.y.....y|..y...yh|...y..yh|.....yyh|y...yyhw|.yy.yhhw|...yyhww|..yyyhhw|yyyyyyhr|...ooyyr|..oooooy|.y..oooo|y.....oo'],
+  ['k:#3a3431 d:#241f1d l:#6b6561', '........|........|........|....llll|..llllll|.llkkkkk|.lkkdddd|lkkddddd|lkkddddd|.kkddddd|.kkkdddd|...kkkkk|........|........'],
+];
+export function findIcon(t) {
+  const key = 'find' + t; let c = cache.get(key); if (c) return c; const [pal, art] = FIND[t < 0 ? 6 : t], P = parse(pal), rows = art.split('|'); c = document.createElement('canvas'); c.width = 16; c.height = rows.length; const g = c.getContext('2d');
+  rows.forEach((r, y) => { for (let x = 0; x < 8; x++) if (P[r[x]]) { g.fillStyle = P[r[x]]; g.fillRect(x, y, 1, 1); g.fillRect(15 - x, y, 1, 1); } }); cache.set(key, c); return c;
+}

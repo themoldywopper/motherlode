@@ -13,7 +13,8 @@ if (only !== 'functions' && (!fs.existsSync(stamp) || fs.readFileSync(stamp, 'ut
   fs.rmSync(data, { recursive: true, force: true }); const stats = JSON.parse(fs.readFileSync(path.join(lib, 'stats.json'))), count = {};
   for (const m of ['solo', 'daily']) { fs.mkdirSync(path.join(data, m), { recursive: true }); count[m] = 0; for (const f of parts(m)) { const a = openArchive(path.join(lib, f)); for (const id of a.ids) { fs.writeFileSync(path.join(data, m, id.slice(1) + '.bin'), bytes(a, id)); count[m]++; } a.close(); } }
   fs.copyFileSync(path.join(lib, 'words.bin'), path.join(data, 'words.bin'));
-  fs.writeFileSync(path.join(data, 'manifest.json'), JSON.stringify({ version: 1, built: stats.built, dailyStart: stats.dailyStart, solo: count.solo, daily: count.daily, arena: parts('arena').reduce((s, f) => { const a = openArchive(path.join(lib, f)); a.close(); return s + a.count; }, 0), total: stats.total }));
+  fs.writeFileSync(path.join(data, 'manifest.json'), JSON.stringify({ version: 1, built: stats.built, dailyStart: stats.dailyStart, solo: count.solo, daily: count.daily, arena: parts('arena').reduce((s, f) => { const a = openArchive(path.join(lib, f)); a.close(); return s + a.count; }, 0), total: stats.total, newFrom: { solo: stats.modes.solo.newFrom || 0, arena: stats.modes.arena.newFrom || 0 } }));
+  
   fs.writeFileSync(stamp, sig); console.log('Questions unpacked:', count);
 }
 // 3. multiplayer questions stay on the server
