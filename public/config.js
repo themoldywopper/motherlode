@@ -19,5 +19,5 @@ window.MOTHERLODE_CONFIG = {
 
   // Leave empty when you use Firebase Cloud Functions.
   // Only fill this in if you host the referee somewhere else, for example "https://my-referee.onrender.com"
-  refereeUrl: ""
+  refereeUrl: "https://motherlode-khf2.onrender.com/"
 };
