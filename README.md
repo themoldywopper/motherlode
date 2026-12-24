@@ -23,7 +23,9 @@ Install Node.js 22 or newer, open a terminal in this folder and run `npm start`,
 | `database.rules.json` | Security rules (generated from the shop prices by `tools/make-rules.mjs`) |
 
 ## The library today
-33,264 questions, 8,393,747 answers and 4,283,337 aliases (counted per question; `library/stats.json` has the current totals), plus 384 in reserve. That is 2,413 endless digs, 730 daily digs (two years) and 1,609 multiplayer matches before anyone runs out. When the reserve is used up, the generator makes new questions from the biggest checked lists.
+30,982 questions, 7,544,127 answers and 3,495,272 aliases (counted per question; `library/stats.json` has the current totals), plus 384 in reserve. That is 2,207 endless digs, 793 daily digs and 1,426 multiplayer matches before anyone runs out.
+
+**Everyday questions come first.** Endless, daily and races all start with digs made of broad questions ("something round you'd find in a kitchen"); the narrow ones only appear after those are used up. The everyday questions are built from the tagged tables in `tools/library/general/`, and `tools/library/general.mjs` lays them out. `library/rota.json` says which digs come first and which older digs are retired because their questions moved.
 
 ## Commands
 | Command | Does |
@@ -50,12 +52,13 @@ Every answer list is sorted from most to least commonly thought of, using open p
 ## Autocorrect
 The same rules run in the browser and on the server (`public/js/engine/match.js`).
 1. Capitals, spaces, accents, punctuation, "the", plurals and British/American spelling never matter. A match locks in at once.
-2. Otherwise the closest name or alias is **suggested**: up to 4 letters typed forgives no wrong letters, 5 to 7 forgives one, 8 or more forgives two. Typing only the first or last whole words of a longer name works too, if just one answer fits.
+2. Otherwise the closest name or alias is **suggested**: up to 4 letters typed forgives no wrong letters, 5 to 7 forgives one, 8 or more forgives two. Part of an ordinary phrase is suggested the same way ("armpit" → "Armpit hair").
+   Names are easier: one part is enough and locks in at once. "James" counts as the best-known James on the list. In everyday questions a kind of something counts too ("steak knife" is a knife).
 3. Digging again confirms the suggestion, typing something else drops it, and running out of time confirms it.
 4. A different real word is not treated as a typo.
 
 ## Never the same question twice
-Questions are packed into digs of seven, and every question exists in exactly one dig. The digs are split into three separate vaults (endless, daily, multiplayer), so one mode can never repeat another. A dig is booked on the account **before** its first prompt is shown, and the database rules allow each booking only once, so two devices can never get the same one. Multiplayer picks a dig that is new to everyone in the match, and books it for all of them.
+Questions are packed into digs of seven, and every question in play exists in exactly one dig. The digs are split into three separate vaults (endless, daily, multiplayer), so one mode can never repeat another. A dig is booked on the account **before** its first prompt is shown, and the database rules allow each booking only once, so two devices can never get the same one. Multiplayer picks a dig that is new to everyone in the match, and books it for all of them.
 
 ## Licences
 Code: MIT (see `LICENSE`). Question library: CC BY-SA 4.0, because it builds on Wikipedia and other share-alike data (see `LICENSE-LIBRARY.md`). Font: a fan-made Minecraft-style pixel font by Idrees Hassan, SIL Open Font License. MOTHERLODE is not connected with Minecraft, Mojang or Microsoft.

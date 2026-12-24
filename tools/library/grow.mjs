@@ -16,7 +16,7 @@ const split = String(arg('split', 'solo:0.4,arena:0.3,daily:0.3')).split(',').re
 const total = need.solo + need.arena + need.daily; if (!total) { console.log('Plenty left. Nothing to do.'); process.exit(0); } console.log('Adding', need);
 // 1. everything already published counts as used
 const uniq = new Uniqueness(), concept = new Map(JSON.parse(fs.readFileSync(path.join(DIR, 'concepts.json'))).map(r => [r[0], r])), seeds = [];
-for (const { q } of published(DIR)) { const c = concept.get(q.id) || [q.id, q.id, q.id, 3], m = { key: c[1], fam: c[2], q: c[3], alt: [] }; uniq.add(m, q.id, q.p, q.word, signature(q.a.map(s => s.split('|')[0].toLowerCase()))); if (!q.word && q.a.length >= 100 && c[3] >= 3) seeds.push({ q, m }); }
+for (const { q } of published(DIR, undefined, true)) { const c = concept.get(q.id) || [q.id, q.id, q.id, 3], m = { key: c[1], fam: c[2], q: c[3], alt: [] }; uniq.add(m, q.id, q.p, q.word, signature(q.a.map(s => s.split('|')[0].toLowerCase()))); if (!q.word && q.a.length >= 100 && c[3] >= 3) seeds.push({ q, m }); }
 const wanted = Math.ceil(total * 1.12), fresh = [], why = {}, sources = {};
 function offer(raw, from) { const r = clean(raw); if (r.error) { why[r.error] = (why[r.error] || 0) + 1; return false; } const sig = signature(r.q.a.map(s => s.split('|')[0].toLowerCase())), w = uniq.why(r.meta, r.q.id, r.q.p, r.q.word, sig); if (w) { why[w] = (why[w] || 0) + 1; return false; } uniq.add(r.meta, r.q.id, r.q.p, r.q.word, sig); fresh.push({ ...r.meta, c: r.q.c, body: r.q }); sources[from] = (sources[from] || 0) + 1; return true; }
 // 2. new files, then the checked reserve, then letter versions of big verified lists

@@ -18,15 +18,16 @@ export function createReferee({ store, library, clock = Date.now, random = Math.
   async function me(uid) { const [name, equip] = await Promise.all([store.get(`users/${uid}/name`), store.get(`users/${uid}/equip`)]); return { id: uid, name: String(name || 'Digger').slice(0, 20), equip: { ...DEFAULT_EQUIP, ...(equip || {}) } }; }
 
   // ---- question packs -------------------------------------------------------------------------------------------
-  async function freePacks(uid) { const seen = new Set(await store.keys(`seen/${uid}`, 'a')); let n = 0; for (const id of library.ids) if (!seen.has(id)) n++; return n; }
+  async function freePacks(uid) { const seen = new Set(await store.keys(`seen/${uid}`, 'a')); let n = 0; for (const id of library.ids) if (!had(seen, id)) n++; return n; }
   /** Finds a pack none of these players has had and books it for all of them, or books nothing. */
+  const had = (s, id) => s.has(id) || !!library.from?.[id]?.some(n => s.has('a' + n)); // a dig, or an older dig that shares a question with it
   async function reservePack(uids) {
     if (!library.ids.length) fail('no-library', 'The multiplayer questions are missing on the server. Run "node tools/build.mjs" and deploy again.');
     const seen = await Promise.all(uids.map(async u => new Set(await store.keys(`seen/${u}`, 'a')))), now = clock();
     for (let attempt = 0; attempt < 12; attempt++) {
-      const look = ids => { const out = []; for (const id of ids) { if (seen.some(s => s.has(id))) continue; out.push(id); if (out.length >= 24) break; } return out; };
-      let free = library.fresh?.length && random() < 0.45 ? look(library.fresh) : []; if (!free.length) free = look(library.ids); // the newest additions turn up often
-      if (!free.length) { const out = uids.filter((u, i) => library.ids.every(id => seen[i].has(id))); fail('out-of-questions', out.length ? 'You have dug through every multiplayer question there is! New ones are added regularly, so please come back soon.' : 'There is no question set left that is new to everyone here. Try a match with other players, or come back when new questions are added.', { out }); }
+      const look = ids => { const out = []; for (const id of ids) { if (seen.some(s => had(s, id))) continue; out.push(id); if (out.length >= 24) break; } return out; };
+      const free = look(library.ids);
+      if (!free.length) { const out = uids.filter((u, i) => library.ids.every(id => had(seen[i], id))); fail('out-of-questions', out.length ? 'You have dug through every multiplayer question there is! New ones are added regularly, so please come back soon.' : 'There is no question set left that is new to everyone here. Try a match with other players, or come back when new questions are added.', { out }); }
       const id = free[Math.floor(random() * free.length)], got = await Promise.all(uids.map(u => store.tx(`seen/${u}/${id}`, cur => cur === null ? now : undefined)));
       if (got.every(r => r.committed)) { const most = Math.max(...seen.map(s => s.size)) + 1; store.tx('usage/arena', cur => (cur || 0) < most ? most : undefined).catch(() => {}); return id; } // tells the question generator how much is left
       await Promise.all(got.map((r, i) => r.committed ? store.set(`seen/${uids[i]}/${id}`, null) : seen[i].add(id)));

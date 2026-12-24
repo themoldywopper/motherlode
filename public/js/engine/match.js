@@ -31,8 +31,9 @@ export const allowance = typed => typed <= 4 ? 0 : typed <= 7 ? 1 : 2;
 /**
  * judge(question, text, {realWords}) → {status, index, answer, how}
  *   ok     it counts: the name or an alias, whatever the capitals, spaces, accents, "the", plural or British/American spelling
- *   maybe  a good guess at what you meant (a typo, or only part of a longer name). The player confirms it by digging again
- *   many   part of several answers, so the player has to say which one
+ *          Part of a name counts too: "James" is the best-known James in the list, "Becker" is Boris Becker.
+ *          In everyday questions (q.h) a kind of an answer counts as that answer: "steak knife" is a knife
+ *   maybe  a good guess at what you meant (a typo, or part of an ordinary phrase). The player confirms it by digging again
  *   near   just outside what is forgiven
  *   no / empty
  * realWords: optional filter with has(word); a different real word is not treated as a typo.
@@ -47,6 +48,10 @@ export function judge(q, text, opts = {}) {
   // "it's a …", "kind of …" and similar lead-ins
   const lead = fold(text).replace(/^(its |it is |i think |maybe |um |uh )+/, '').replace(/^(some|my|your|kind of|type of) /, '');
   if (lead !== fold(text)) { const i = ix.map.get(looseKey(lead)); if (i !== undefined) return ok(i, 'exact'); }
+  // part of a name: "James" for "LeBron James". When several fit, the best-known one counts.
+  if (!ix.keys) { ix.keys = []; for (const [key, i] of ix.map) if (key.length > 3) ix.keys.push([key, i, maskOf(key)]); }
+  const hit = k.length >= 3 && !SMALL.has(fold(text)) ? partOf(q, ix, k, fold(text)) : [], name = hit.length ? ix.names[hit[0]] : '';
+  if (/ /.test(name) && name.split(' ').every(w => !/^[a-z]/.test(w) || SMALL.has(w))) return ok(hit[0], 'part');
   // plurals, both directions
   if (ix.weak.has(k)) return ok(ix.weak.get(k), 'plural');
   for (const s of singulars(k)) { const i = ix.map.get(s) ?? ix.weak.get(s); if (i !== undefined) return ok(i, 'plural'); }
@@ -54,9 +59,12 @@ export function judge(q, text, opts = {}) {
   const real = opts.realWords, isReal = w => real ? real.has(w) : false, single = !fold(text).includes(' ');
   const b = spellingKey(k), known = k.length > 2 && isReal(k);
   if (ix.spell.has(b)) return give(known && single ? 'maybe' : 'ok', ix.spell.get(b), 'spelling');
+  // a kind of something on the list: "steak knife", "red plastic cup"
+  if (q.h && !single) { const w = fold(text).split(' '); for (let n = Math.min(3, w.length - 1); n > 0; n--) { const t = looseKey(w.slice(-n).join(' ')); if (t.length < 3 || !w.slice(0, -n).every(x => !real || x.length < 3 || isReal(x))) continue; let i = ix.map.get(t) ?? ix.weak.get(t); for (const s of singulars(t)) i ??= ix.map.get(s); if (i !== undefined) return ok(i, 'kind'); } }
+  // part of an ordinary phrase: "armpit" for "Armpit hair"
+  if (hit.length && k.length >= 4) { if (hit.length > 1) return ok(hit[0], 'part'); if (k.length >= 0.4 * looseKey(name).length) return give('maybe', hit[0], 'part'); }
   // typos: compared with every name and alias, with and without a final "s". The closest wins, then the best known.
   const L = k.length, max = allowance(L); let near = false;
-  if (!ix.keys) { ix.keys = []; for (const [key, i] of ix.map) if (key.length > 3) ix.keys.push([key, i, maskOf(key)]); }
   if (L >= 5) {
     let best = max + 2, at = -1, atKey = '';
     for (const t of L > 5 && k.endsWith('s') && !k.endsWith('ss') ? [k, k.slice(0, -1)] : [k]) {
@@ -77,15 +85,14 @@ export function judge(q, text, opts = {}) {
       if (fine) return give('maybe', at, 'typo');
     } else if (at >= 0 && best === max + 1 && L > 5 && !known) { if (distance(b, spellingKey(atKey), max) <= max) return give('maybe', at, 'typo'); near = true; } // doubled letters do not use up the allowance
   }
-  // part of a longer name: "armpit" for "Armpit hair", "Becker" for "Boris Becker"
-  if (L >= 4) { const hit = partOf(q, ix, k, fold(text)); if (hit.length > 1) return { status: 'many', count: hit.length }; if (hit.length === 1 && L >= 0.4 * looseKey(ix.names[hit[0]]).length) return give('maybe', hit[0], 'part'); }
   return { status: near ? 'near' : 'no' };
 }
-/** Answers in which the typed words are the first or the last whole words. Stops counting at 9. */
+/** Answers in which the typed words are the first or the last whole words: the best known first, two at most. */
+const SMALL = new Set('the a an and or of in on at to for with from by this that my your his her its our you it is are was not no new san saint von van der den del los las el la le de da di du al bin ibn mr mrs dr sir'.split(' '));
 function partOf(q, ix, k, typed) {
   const found = new Set(), t = typed.replace(/^(the|a|an) /, ''); let looked = 0;
   for (const [key, i] of ix.keys) {
-    if (key.length <= k.length || found.has(i) || !(key.startsWith(k) || key.endsWith(k))) continue; if (++looked > 400 || found.size > 8) break;
+    if (key.length <= k.length || found.has(i) || !(key.startsWith(k) || key.endsWith(k))) continue; if (++looked > 6000 || found.size > 1) break;
     if (q.a[i].split('|').some(f => { const n = fold(f).replace(/^(the|a|an) /, ''); return n.startsWith(t + ' ') || n.endsWith(' ' + t); })) found.add(i);
   }
   return [...found];

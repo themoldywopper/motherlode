@@ -15,10 +15,10 @@ const who = () => player.signedIn ? player.user.uid : 'g';
 /** Chooses a dig this player has never had and marks it as used before showing it. */
 async function claimSolo() {
   const m = await loadManifest();
-  for (let tries = 0; tries < 30; tries++) { const id = pickUnseen('s', m.solo, [player.allSeen()], Math.random, 24, m.newFrom && m.newFrom.solo); if (!id) return null; if (await player.reserve(id)) return id; }
+  for (let tries = 0; tries < 30; tries++) { const id = pickUnseen('s', m.solo, [player.allSeen()], Math.random, 24, m.rota && m.rota.solo); if (!id) return null; if (await player.reserve(id)) return id; }
   return null;
 }
-export async function soloLeft() { const m = await loadManifest(); return countUnseen('s', m.solo, player.seen); }
+export async function soloLeft() { const m = await loadManifest(); return countUnseen('s', m.solo, player.seen, m.rota && m.rota.solo); }
 
 export function digScreen(app, { mode, resume }) {
   const world = app.world; let dead = false, hud, state, pack, words = null, off = [];

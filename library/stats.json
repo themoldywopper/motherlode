@@ -1,63 +1,64 @@
 {
- "built": "2026-12-23",
+ "built": "2026-12-24",
  "modes": {
   "solo": {
-   "packs": 2413,
-   "questions": 16891,
-   "answers": 4217838,
-   "aliases": 2183084,
-   "bytes": 34775734,
-   "newFrom": 2210
+   "packs": 2207,
+   "questions": 15449,
+   "answers": 3653397,
+   "aliases": 1688303,
+   "bytes": 42912939
   },
   "daily": {
-   "packs": 730,
-   "questions": 5110,
-   "answers": 1352025,
-   "aliases": 601632,
-   "bytes": 11123675
+   "packs": 793,
+   "questions": 5551,
+   "answers": 1488625,
+   "aliases": 624588,
+   "bytes": 12089800
   },
   "arena": {
-   "packs": 1609,
-   "questions": 11263,
-   "answers": 2823884,
-   "aliases": 1498621,
-   "bytes": 22792748,
-   "newFrom": 1474
+   "packs": 1426,
+   "questions": 9982,
+   "answers": 2402105,
+   "aliases": 1182381,
+   "bytes": 29147951
   }
  },
  "reserve": {
   "questions": 384
  },
  "total": {
-  "questions": 33264,
-  "withReserve": 33576,
-  "answers": 8393747,
-  "aliases": 4283337,
-  "distinctPrompts": 30884
+  "questions": 30982,
+  "withReserve": 31366,
+  "answers": 7544127,
+  "aliases": 3495272
  },
  "byCategory": {
-  "words": 9817,
-  "books": 1682,
-  "people": 5189,
-  "places": 1871,
-  "science": 648,
-  "everyday": 984,
-  "nature": 549,
-  "music": 1940,
-  "food": 302,
-  "body": 393,
-  "culture": 212,
-  "sport": 1980,
-  "film": 4405,
-  "history": 211,
-  "games": 191,
-  "brands": 510
+  "places": 1791,
+  "sport": 1836,
+  "people": 4750,
+  "film": 4452,
+  "books": 1430,
+  "words": 8831,
+  "music": 1790,
+  "science": 593,
+  "brands": 449,
+  "everyday": 2789,
+  "body": 381,
+  "food": 535,
+  "culture": 202,
+  "nature": 713,
+  "games": 217,
+  "history": 223
  },
- "byQuality": {
-  "2": 4224,
-  "3": 9541,
-  "4": 13352,
-  "5": 3767
- },
- "dailyStart": "2026-12-23"
+ "dailyStart": "2026-12-23",
+ "everyday": {
+  "solo": [
+   2414,
+   2668
+  ],
+  "arena": [
+   1610,
+   1778
+  ]
+ }
 }

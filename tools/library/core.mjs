@@ -36,7 +36,7 @@ export function clean(r) {
   });
   if (a.length < MIN_ANSWERS) return { error: 'few' };
   const c = CATS.includes(r.c) ? r.c : 'culture', q = Math.max(1, Math.min(5, Math.round(r.q || 3)));
-  const o = { id: idOf(r.key), p, c, a }; if (word) o.word = 1;
+  const o = { id: idOf(r.key), p, c, a }; if (word) o.word = 1; else if (r.loose) o.h = 1;
   return { q: o, meta: { key: r.key, fam: r.fam || r.key.split('|')[0], q, n: a.length, aliases, alt: (r.alt || []).filter(x => typeof x === 'string') }, keys: [...mains.keys()] };
 }
 export const idOf = key => hash32(key, 11).toString(36) + (hash32(key, 23) % 46656).toString(36).padStart(3, '0');
