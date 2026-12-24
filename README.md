@@ -23,9 +23,11 @@ Install Node.js 22 or newer, open a terminal in this folder and run `npm start`,
 | `database.rules.json` | Security rules (generated from the shop prices by `tools/make-rules.mjs`) |
 
 ## The library today
-30,982 questions, 7,544,127 answers and 3,495,272 aliases (counted per question; `library/stats.json` has the current totals), plus 384 in reserve. That is 2,207 endless digs, 793 daily digs and 1,426 multiplayer matches before anyone runs out.
+3,598 questions, 1,410,200 answers and 377,690 aliases (counted per question; `library/stats.json` has the current totals), plus 384 in reserve. That is 236 endless digs, 118 daily digs and 160 multiplayer matches before anyone runs out.
 
-**Everyday questions come first.** Endless, daily and races all start with digs made of broad questions ("something round you'd find in a kitchen"); the narrow ones only appear after those are used up. The everyday questions are built from the tagged tables in `tools/library/general/`, and `tools/library/general.mjs` lays them out. `library/rota.json` says which digs come first and which older digs are retired because their questions moved.
+**Only easy questions.** Prompts should be things anyone can answer in seconds ("a food people often put ketchup on"). There are no questions about years, birthdays or dates. `tools/library/gate.mjs` holds the rules, and the weekly growing script obeys them too. `tools/library/easy.mjs` laid out the current library from the lists in `tools/library/easy/`: hand-picked questions, 298 new ones and the most obvious answers for about 1,600 prompts. `library/rota.json` says which digs come first and which older digs are retired (they keep their number but are empty).
+
+**Famous answers score low.** `tools/library/rank.mjs` keeps well-known films, people, songs and games near the top of every list, so "Iron Man" is Topsoil.
 
 ## Commands
 | Command | Does |
