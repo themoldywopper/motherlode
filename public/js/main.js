@@ -24,8 +24,20 @@ const app = window.motherlode = {
   applyLoadout() { this.world.setLoadout({ ...player.profile.equip }); },
   applySettings() { document.body.classList.toggle('reduced', settings.reduced); this.world.setReducedMotion(settings.reduced); this.world.setQuality(settings.quality); sound.setMuted(!settings.sound); sound.setMusic(settings.music); },
 };
-// Keep the prompt above the on-screen keyboard.
-function fit() { const v = window.visualViewport, H = window.innerHeight, h = v ? v.height : H, o = v ? v.offsetTop : 0, kb = h < H * 0.78 && document.activeElement && document.activeElement.tagName === 'INPUT', r = document.documentElement.style; r.setProperty('--vvh', (kb ? h : H) + 'px'); r.setProperty('--vvo', (kb ? o : 0) + 'px'); r.setProperty('--lift', (kb ? clamp(H * 0.38 - h * 0.33 - o, 0, H) : 0) + 'px'); document.body.classList.toggle('kb', !!kb); }
+// Keep the prompt above the on-screen keyboard. iPads and iPhones shrink innerHeight along with the visible area and also slide the page up,
+// so the keyboard is measured against the full page height, remembered from before it opened.
+// While a question is open on a touch screen the box stays in the space above the keyboard, open or not. Tapping it then never needs a slide.
+let full = 0, fullW = 0, asking = false, kbSize = 0;
+const typing = () => !!document.activeElement && document.activeElement.tagName === 'INPUT';
+function fit() {
+  const v = window.visualViewport, now = Math.max(window.innerHeight, document.documentElement.clientHeight), W = document.documentElement.clientWidth;
+  full = typing() && W === fullW ? Math.max(full, now) : now; if (W !== fullW) kbSize = 0; fullW = W;
+  const H = full; let h = v ? v.height * (v.scale || 1) : H, o = v ? Math.max(0, v.offsetTop) : 0, kb = typing() && h < H * 0.78;
+  if (kb) kbSize = H - h; else if (asking) { kb = true; o = 0; h = H - (kbSize && kbSize < H * 0.7 ? kbSize : H * (W > H ? 0.57 : 0.52)); }
+  const r = document.documentElement.style; r.setProperty('--vvh', (kb ? h : H) + 'px'); r.setProperty('--vvo', (kb ? o : 0) + 'px'); r.setProperty('--lift', (kb ? clamp(H * 0.38 - h * 0.33 - o, 0, H) : 0) + 'px'); document.body.classList.toggle('kb', kb);
+  if ((window.scrollY || o) && (!kb || o)) window.scrollTo(0, 0); // undo the browser's own slide where it lets us
+}
+addEventListener('ml-asking', e => { asking = e.detail && matchMedia('(pointer:coarse)').matches; fit(); });
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); } addEventListener('resize', () => { fit(); app.world && app.world.resize(); }); document.addEventListener('focusin', () => setTimeout(fit, 60)); document.addEventListener('focusout', () => setTimeout(fit, 60));
 for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, () => sound.unlock(), { passive: true });
 // little touches: taps knock chips loose, and Pip the lamp beetle follows your pointer

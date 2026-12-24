@@ -27,7 +27,7 @@ export class Hud {
     q('quit').onclick = () => this.cb.onQuit && this.cb.onQuit();
     const frame = () => { if (this.dead) return; this.raf = requestAnimationFrame(frame); this.tick(); }; this.raf = requestAnimationFrame(frame);
   }
-  destroy() { this.dead = true; this.untag(); this.leave && this.leave(); cancelAnimationFrame(this.raf); this.el.remove(); }
+  destroy() { this.dead = true; this.asking(false); this.untag(); this.leave && this.leave(); cancelAnimationFrame(this.raf); this.el.remove(); }
   tick() { // follow the world's real digging depth
     const d = Math.max(0, this.world.depth || 0); if (d !== this.shown) { this.shown = d; this.n.depth.textContent = fmt(d) + ' m'; const L = d < 1 ? 'Surface' : layerAt(d).name; if (L !== this.layer) { this.layer = L; this.n.layer.textContent = L; } this.n.me.style.top = yOf(d) + '%'; sound.setDepth(d); }
     if (this.tagEl) this.follow();
@@ -59,11 +59,13 @@ export class Hud {
   picSpot() { const p = $('.pic', this.n.card); if (!p) return []; const b = p.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }
   coinSpot() { const b = this.n.box.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }
   prompt({ round, text, cat, sub }) {
-    const n = this.n; this.locked = false; n.plate.hidden = false; n.plate.classList.remove('gone', 'in'); void n.plate.offsetWidth; n.plate.classList.add('in'); n.count.textContent = `Prompt ${round + 1} of ${ROUNDS}`; this.unsuggest(); this.untag(); this.hideCard(); n.box.classList.remove('coins', 'pop'); n.label.textContent = 'Time'; this.sec = null; n.form.classList.remove('ready'); n.cat.textContent = sub || CAT[cat] || ''; n.cat.dataset.cat = cat || ''; n.prompt.innerHTML = text.split(' ').map((w, i) => `<span style="animation-delay:${40 + i * 45}ms">${esc(w)}</span>`).join(' '); n.prompt.classList.toggle('long', text.length > 46); n.input.value = ''; n.input.readOnly = false; n.form.classList.remove('off'); this.say(''); n.pips.forEach((p, i) => p.classList.toggle('now', i === round)); sound.play('prompt');
+    const n = this.n; this.asking(true); this.locked = false; n.plate.hidden = false; n.plate.classList.remove('gone', 'in'); void n.plate.offsetWidth; n.plate.classList.add('in'); n.count.textContent = `Prompt ${round + 1} of ${ROUNDS}`; this.unsuggest(); this.untag(); this.hideCard(); n.box.classList.remove('coins', 'pop'); n.label.textContent = 'Time'; this.sec = null; n.form.classList.remove('ready'); n.cat.textContent = sub || CAT[cat] || ''; n.cat.dataset.cat = cat || ''; n.prompt.innerHTML = text.split(' ').map((w, i) => `<span style="animation-delay:${40 + i * 45}ms">${esc(w)}</span>`).join(' '); n.prompt.classList.toggle('long', text.length > 46); n.input.value = ''; n.input.readOnly = false; n.form.classList.remove('off'); this.say(''); n.pips.forEach((p, i) => p.classList.toggle('now', i === round)); sound.play('prompt');
     n.input.focus({ preventScroll: true });
   }
+  /** Tells the page to keep the box above where the keyboard goes. */
+  asking(on) { dispatchEvent(new CustomEvent('ml-asking', { detail: on })); }
   /** Called straight from a tap so phones open the keyboard with the next prompt. */
-  warm() { const n = this.n; n.plate.hidden = false; n.plate.classList.remove('gone'); n.input.readOnly = false; n.input.value = ''; n.input.focus({ preventScroll: true }); }
+  warm() { const n = this.n; n.plate.hidden = false; n.plate.classList.remove('gone'); n.input.readOnly = false; n.input.value = ''; this.asking(true); n.input.focus({ preventScroll: true }); }
   timer(ms, total = 25000) {
     const s = Math.max(0, ms / 1000), n = this.n, sec = Math.ceil(s - 0.001); n.bar.style.transform = `scaleX(${clamp(ms / total)})`; if (sec !== this.sec) { this.sec = sec; n.sec.textContent = sec; if (sec <= 5 && sec > 0) { n.box.classList.remove('beat'); void n.box.offsetWidth; n.box.classList.add('beat'); } if (sec <= 10 && sec > 0 && !this.locked) sound.play(sec <= 5 ? 'tock' : 'tick'); }
     n.timer.classList.toggle('warn', s <= 10); this.el.classList.toggle('urgent', s <= 5.05 && s > 0 && !this.locked); this.world.setTension && this.world.setTension(this.locked ? 0 : clamp((10 - s) / 10));
@@ -77,7 +79,7 @@ export class Hud {
   busy(b) { this.n.form.classList.toggle('off', b); this.n.input.readOnly = b; }
   /** Freezes the box once an answer is accepted. */
   lock(answer, note) { this.locked = true; this.unsuggest(); if (!note) this.burst(this.n.input, 18); this.clearTimer(); this.n.input.value = answer || this.n.input.value; this.n.form.classList.add('off'); this.n.input.readOnly = true; this.say(note ? 'ok hold' : '', note ? `<span>${esc(note)}</span>` : ''); if (!note) this.n.msg.innerHTML = ''; }
-  hidePlate() { this.n.plate.classList.add('gone'); this.n.input.readOnly = false; this.n.input.blur(); setTimeout(() => { if (this.n.plate.classList.contains('gone')) this.n.plate.hidden = true; }, 260); }
+  hidePlate() { this.asking(false); this.n.plate.classList.add('gone'); this.n.input.readOnly = false; this.n.input.blur(); setTimeout(() => { if (this.n.plate.classList.contains('gone')) this.n.plate.hidden = true; }, 260); }
   pip(i, tier) { const p = this.n.pips[i]; if (!p) return; p.className = 'done t' + tier + (this.quietPips ? '' : ' pop'); p.style.setProperty('--c', tierInfo(tier).color); p.title = tierInfo(tier).name; }
   /** Other players on the depth gauge. */
   setRivals(list) { this.n.marks.innerHTML = ''; this.rivals.clear(); for (const r of list) { const m = el(`<div class="gm" style="--c:${r.color}"><span></span><em>${esc(r.name.slice(0, 2))}</em></div>`); this.n.marks.append(m); this.rivals.set(r.id, m); } }
